@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KRONE - Publishing Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#1b1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-container": "#848484",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#5e5e5e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed": "#e2e2e2",
+                        "primary-container": "#1b1b1b",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "background": "#f5f5f5", // Adjusted to match Level 0 Canvas
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary-container": "#616363",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#000000",
+                        "surface-dim": "#dadada",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-variant": "#e2e2e2",
+                        "inverse-surface": "#2f3131",
+                        "secondary-container": "#dfe0e0",
+                        "on-primary-container": "#848484",
+                        "primary": "#000000",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-fixed": "#e4e2e2",
+                        "surface-bright": "#f5f5f5",
+                        "outline": "#7e7576",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "surface": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px",
+                        "egg": "40px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "display-lg": ["Bricolage Grotesque"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    },
+                    "boxShadow": {
+                        "hard": "4px 4px 0px 0px rgba(0,0,0,1)",
+                        "hard-hover": "8px 8px 0px 0px rgba(0,0,0,1)",
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F5F5F5;
+        }
+        .btn-neo {
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-neo:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .btn-neo:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .card-neo {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-neo:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        
+        /* Material Icons setup */
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased bg-background overflow-x-hidden min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 rounded-r-lg border-r-2 border-primary bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-50">
+<div class="flex flex-col h-full p-container-padding">
+<!-- Header -->
+<div class="mb-12 flex flex-col items-start gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">generating_tokens</span>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary">KRONE</span>
+<span class="font-label-md text-label-md text-secondary">AI Chief of Staff</span>
+</div>
+</div>
+<button class="w-full py-3 px-6 rounded-full border-2 border-primary bg-primary text-on-primary font-label-md text-label-md uppercase btn-neo mt-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                    New Initiative
+                </button>
+</div>
+<!-- Tabs -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+                    Dashboard
+                </a>
+<a class="bg-primary text-on-primary rounded-full px-4 py-3 flex items-center gap-3 font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">insights</span>
+                    Strategy
+                </a>
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+                    Meetings
+                </a>
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                    Intelligence
+                </a>
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">hub</span>
+                    Network
+                </a>
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto pt-8 flex flex-col gap-2 border-t-2 border-primary">
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+                    Support
+                </a>
+<a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+                    Account
+                </a>
+</div>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-20 z-40 bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop border-b-2 border-primary">
+<div class="flex items-center gap-6">
+<span class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary md:hidden">KRONE</span>
+<div class="hidden md:flex gap-6">
+<a class="text-secondary hover:text-primary font-label-md text-label-md uppercase transition-colors" href="#">Focus Mode</a>
+<a class="text-secondary hover:text-primary font-label-md text-label-md uppercase transition-colors" href="#">Analytic Engine</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hidden md:flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="py-2 px-6 rounded-full border-2 border-primary bg-surface text-primary font-label-md text-label-md uppercase btn-neo">
+                Deploy AI
+            </button>
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-primary overflow-hidden ml-2 cursor-pointer">
+<img alt="User Portrait" class="w-full h-full object-cover" data-alt="A striking minimalist portrait of a professional in high-contrast black and white, dramatic lighting, clean background, conveying confidence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEeeNE-YrKAwYyYc1Vn7gkiFFfNErZ6hJ96CYhs_0CSZD66MT1MsT4CBy6tA6UcwuCpJCvCAkRiX33JMo8wpSF9vBM8thg6sPYHNWY9vdUGqfuU0w002Wb98kUzT_zSAMfFQFNAW2NDomYJ_biu_PXZS7v8JLG96NIV7ZErhmsFmEZc8UYPgxdh4SedKlwdLONUPJLxLcR8T0ZznveQOr9asPHIfexTHDL15C5Xo93nmz32zRxUANx"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-20 md:ml-64 p-margin-mobile md:p-margin-desktop bg-background w-full max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-primary mb-4 tracking-tighter">Publishing Center</h1>
+<p class="font-body-lg text-body-lg text-secondary">Manage your professional destinations. Sync identity assets and review pending updates across platforms.</p>
+</div>
+<button class="py-4 px-8 rounded-full border-2 border-primary bg-primary text-on-primary font-label-md text-label-md uppercase btn-neo flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined">rocket_launch</span>
+                Publish All Pending
+            </button>
+</div>
+<!-- Destination Grid (Bento/Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 auto-rows-min">
+<!-- Portfolio Card (Large Span) -->
+<div class="md:col-span-8 bg-surface rounded-egg border-2 border-primary shadow-hard card-neo p-8 md:p-12 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32 transition-transform group-hover:scale-110 duration-500"></div>
+<div class="flex justify-between items-start mb-16 relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary border-2 border-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">web</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-[32px] text-primary font-bold">Portfolio Site</h2>
+<p class="font-body-md text-secondary">krone.dev/portfolio</p>
+</div>
+</div>
+<div class="bg-error-container text-on-error-container px-4 py-2 rounded-full border-2 border-primary flex items-center gap-2 font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-sm">warning</span>
+                        Action Needed
+                    </div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-end gap-6 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase mb-2">Last Published</p>
+<p class="font-body-lg text-primary font-semibold">2 days ago • v2.4.1</p>
+</div>
+<button class="w-full md:w-auto py-3 px-8 rounded-full border-2 border-primary bg-primary text-on-primary font-label-md text-label-md uppercase btn-neo">
+                        Publish Now
+                    </button>
+</div>
+</div>
+<!-- LinkedIn Card (Tall Span) -->
+<div class="md:col-span-4 bg-surface rounded-egg border-2 border-primary shadow-hard card-neo p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-8">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-primary border-2 border-primary">
+<span class="material-symbols-outlined text-2xl">work</span>
+</div>
+<div class="bg-secondary-container text-primary px-4 py-2 rounded-full border-2 border-primary flex items-center gap-2 font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                        Up to date
+                    </div>
+</div>
+<div class="mb-8">
+<h2 class="font-headline-lg text-[28px] text-primary font-bold mb-2">LinkedIn</h2>
+<p class="font-body-md text-secondary">Professional Network Sync</p>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase mb-1">Last Sync</p>
+<p class="font-body-md text-primary font-semibold">Today, 09:41 AM</p>
+</div>
+<button class="w-full py-3 px-6 rounded-full border-2 border-primary bg-surface text-primary font-label-md text-label-md uppercase btn-neo hover:bg-surface-container-high">
+                        View Profile
+                    </button>
+</div>
+</div>
+<!-- Resume Card -->
+<div class="md:col-span-6 bg-surface rounded-egg border-2 border-primary shadow-hard card-neo p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary border-2 border-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<h2 class="font-headline-lg text-[28px] text-primary font-bold">Master Resume</h2>
+</div>
+<div class="bg-secondary-container text-primary px-3 py-1 rounded-full border-2 border-primary flex items-center gap-2 font-label-md text-[12px] uppercase">
+                        PDF &amp; JSON
+                    </div>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase mb-1">Status</p>
+<p class="font-body-md text-primary font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-green-600">sync</span> Synced
+                        </p>
+</div>
+<button class="py-2 px-6 rounded-full border-2 border-primary bg-surface text-primary font-label-md text-label-md uppercase btn-neo hover:bg-surface-container-high">
+                        Update
+                    </button>
+</div>
+</div>
+<!-- Personal Site Card (Disconnected State) -->
+<div class="md:col-span-6 bg-surface rounded-egg border-2 border-outline-variant shadow-hard card-neo p-8 flex flex-col justify-between opacity-80 hover:opacity-100 transition-opacity relative overflow-hidden">
+<!-- Diagonal stripes for inactive state -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 8px);"></div>
+<div class="flex justify-between items-start mb-8 relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary border-2 border-outline-variant">
+<span class="material-symbols-outlined">link_off</span>
+</div>
+<h2 class="font-headline-lg text-[28px] text-secondary font-bold">Personal Blog</h2>
+</div>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase mb-1">Status</p>
+<p class="font-body-md text-error font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">cloud_off</span> Disconnected
+                        </p>
+</div>
+<button class="py-2 px-6 rounded-full border-2 border-primary bg-primary text-on-primary font-label-md text-label-md uppercase btn-neo">
+                        Reconnect
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

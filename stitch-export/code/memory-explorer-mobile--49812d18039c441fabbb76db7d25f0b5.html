@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Krone - Identity Memory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #F7F7F5; /* Tonal stacking background */
+        }
+        /* Neo-Brutalist / Egg Geometry Utilities */
+        .card-border {
+            border: 2px solid #000000;
+        }
+        .organic-radius {
+            border-radius: 2rem; /* Matches 'lg' in config, rounded but not full pill */
+        }
+        .pill-radius {
+            border-radius: 9999px;
+        }
+        .divider {
+            height: 1px;
+            background-color: #000000;
+            opacity: 0.2;
+            margin: 0 16px;
+        }
+        
+        /* Specific tweaks to map to config colors if needed, but the prompt asks for specific hexes in the Style Guidance */
+        .bg-canvas { background-color: #f9f9f7; } /* Surface Bright / Background */
+        .border-heavy { border-width: 2px; border-color: #000000; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e3e1",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-container": "#0356ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "surface-dim": "#dadad8",
+                        "surface-bright": "#f9f9f7",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "background": "#f9f9f7",
+                        "on-tertiary-container": "#009668",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#e4e7ff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "tertiary-container": "#002113",
+                        "surface-variant": "#e2e3e1",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface": "#f9f9f7",
+                        "on-surface": "#1a1c1b",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1ef",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#858383",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f4f2",
+                        "secondary": "#0041c9",
+                        "error": "#ba1a1a",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c4c7c7",
+                        "on-surface-variant": "#444748",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-high": "#e8e8e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b-2 border-primary dark:border-outline flat no shadows bg-surface dark:bg-surface flex items-center justify-between px-margin-mobile h-16 w-full transition-transform duration-100">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:translate-y-0.5">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold tracking-tighter text-primary dark:text-on-primary-fixed">Krone</h1>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:translate-y-0.5">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 mb-24 px-margin-mobile py-6 flex flex-col gap-unit">
+<!-- Context Header -->
+<div class="mb-4">
+<p class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-1">Identity Memory Node</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary tracking-tight">Product Strategy</h2>
+<p class="font-body-md text-body-md text-on-surface mt-2">Core competency cluster connecting 4 major initiatives and 12 distinct skills over 3 years.</p>
+</div>
+<!-- Node Connections Bento Grid -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<!-- Metric Card -->
+<div class="bg-surface-container-lowest card-border organic-radius p-4 flex flex-col justify-between active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="hub">hub</span>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">24</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Linked Nodes</div>
+</div>
+</div>
+<!-- Health/Strength Card -->
+<div class="bg-surface-container-lowest card-border organic-radius p-4 flex flex-col justify-between active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="monitoring">monitoring</span>
+<div>
+<div class="font-title-md text-title-md font-bold text-primary">High</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Signal Strength</div>
+</div>
+</div>
+<!-- Focus Area Full Width -->
+<div class="col-span-2 bg-primary text-on-primary organic-radius p-5 flex items-center justify-between active:translate-y-0.5 transition-transform">
+<div>
+<div class="font-title-md text-title-md font-bold">Market Expansion</div>
+<div class="font-body-md text-body-md opacity-80 mt-1">Current Active Focus</div>
+</div>
+<span class="material-symbols-outlined fill text-on-primary" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="divider mb-6"></div>
+<!-- Linked Evidence List -->
+<h3 class="font-title-md text-title-md font-bold text-primary mb-4">Supporting Evidence</h3>
+<div class="flex flex-col gap-4">
+<!-- Evidence Item 1 -->
+<div class="bg-surface-container-lowest card-border organic-radius p-4 relative overflow-hidden">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+</div>
+<div class="flex-1">
+<h4 class="font-title-md text-title-md font-bold text-primary leading-tight">Q3 Growth Blueprint</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">Strategic document detailing market penetration strategy for the European sector.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-sm text-label-sm font-bold text-primary">Project</span>
+<span class="font-label-sm text-label-sm text-outline">Oct 2023</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence Item 2 -->
+<div class="bg-surface-container-lowest card-border organic-radius p-4 relative overflow-hidden">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+</div>
+<div class="flex-1">
+<h4 class="font-title-md text-title-md font-bold text-primary leading-tight">Cross-functional Sync</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">Led alignment meeting between Engineering, Design, and Marketing leads.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-sm text-label-sm font-bold text-primary">Connection</span>
+<span class="font-label-sm text-label-sm text-outline">Sep 2023</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence Item 3 (Image based) -->
+<div class="bg-surface-container-lowest card-border organic-radius overflow-hidden relative">
+<div class="h-32 w-full border-b-2 border-primary bg-surface-container-highest relative">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-80 mix-blend-multiply" data-alt="A minimalist digital sketch of a product roadmap on a whiteboard, capturing an architectural and hyper-organized vibe. The lighting is high-key and soft, illuminating the clean white background and stark black marker lines. Occasional vibrant red accents highlight key milestones. The aesthetic is extremely clean, structured, and premium, evoking a sense of calm authority and strategic clarity within a modern corporate setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQF1TBjSaKaZIV-gUSwMAvzvsCt_6msVAFPfZTE3-Q5a8Y_m-BoRH4Va3k27uLchflWJIN4KNIrQEhca8gROA8SadKMSY05Avg1zNmVi6WtKo8I9QKcnkCNqWPdMbNVbZXvqmX-nfI5CYZmhb0KibpepT-WtdTH0uzMGQo9HVnUwDF1KrrfKlmWDBvmtLx88YskG1gsZKEcEtpwjbWnlFCG-jIlZXUDQcAY-P9ySDFnhUo6CvA6qXU"/>
+</div>
+<div class="p-4 flex items-start gap-4">
+<div class="flex-1">
+<h4 class="font-title-md text-title-md font-bold text-primary leading-tight">Roadmap Visualization</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-1">Visual artifact from planning offsite.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-sm text-label-sm font-bold text-primary">Artifact</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed as per rule: "suppress the FAB on Settings, Profile, Details, and Transactional screens." This is a Node Details view. -->
+<!-- BottomNavBar -->
+<!-- The page intent is "Identity Memory" explorer, closest match to tab is "Identity" -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-lg border-t-2 border-primary dark:border-primary flat no shadows bg-surface-container-lowest dark:bg-surface-container-lowest flex justify-around items-center h-20 px-2 pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-95 duration-75 group">
+<span class="material-symbols-outlined text-[24px] mb-1 group-hover:text-primary transition-colors" data-icon="home">home</span>
+<span class="font-label-bold text-label-bold text-[10px] group-hover:text-primary transition-colors">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-95 duration-75 group">
+<span class="material-symbols-outlined text-[24px] mb-1 group-hover:text-primary transition-colors" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-bold text-label-bold text-[10px] group-hover:text-primary transition-colors">Chat</span>
+</button>
+<!-- Active State -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 border-2 border-primary hover:opacity-80 transition-opacity active:scale-95 duration-75">
+<span class="material-symbols-outlined text-[24px] mb-1 fill" data-icon="fingerprint" data-weight="fill">fingerprint</span>
+<span class="font-label-bold text-label-bold text-[10px]">Identity</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-95 duration-75 group">
+<span class="material-symbols-outlined text-[24px] mb-1 group-hover:text-primary transition-colors" data-icon="settings">settings</span>
+<span class="font-label-bold text-label-bold text-[10px] group-hover:text-primary transition-colors">Settings</span>
+</button>
+</nav>
+</body></html>

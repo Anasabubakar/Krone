@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KRONE - Skill Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c1b",
+                        "surface-container-low": "#f4f4f2",
+                        "on-tertiary-container": "#009668",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#474646",
+                        "outline": "#747878",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#444748",
+                        "surface-container-high": "#e8e8e6",
+                        "outline-variant": "#c4c7c7",
+                        "secondary-fixed": "#dce1ff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-secondary-container": "#e4e7ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "on-primary-fixed": "#1c1b1b",
+                        "inverse-primary": "#c8c6c5",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#000000",
+                        "secondary": "#0041c9",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "primary": "#000000",
+                        "surface-bright": "#f9f9f7",
+                        "primary-container": "#1c1b1b",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#0356ff",
+                        "background": "#f9f9f7",
+                        "surface": "#f9f9f7",
+                        "on-surface": "#1a1c1b",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "inverse-on-surface": "#f1f1ef",
+                        "surface-dim": "#dadad8",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-variant": "#e2e3e1",
+                        "surface-container-highest": "#e2e3e1",
+                        "primary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-container": "#858383",
+                        "tertiary-container": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#5f5e5e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F7F7F5; }
+        .brutalist-card {
+            background-color: #ffffff;
+            border: 2px solid #111111;
+            border-radius: 2rem;
+        }
+        .egg-shape { border-radius: 3rem; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-20 z-40 bg-background/80 dark:bg-background/80 backdrop-blur-md border-b-2 border-primary dark:border-primary-fixed flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-on-primary md:hidden">KRONE</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors font-label-md text-label-md" href="#">Focus Mode</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors font-label-md text-label-md" href="#">Analytic Engine</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">dark_mode</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-bold text-label-bold hover:bg-secondary transition-colors hidden md:block">
+                Deploy AI
+            </button>
+<img alt="User Portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="A minimalist black and white circular user avatar portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2yIpr4L5JeuZG7xwh7tGL2_gjB0cCSdpqvt8F8D9GLH2X20PNRo6eq6CqWlSa2-uPWxxvD3BDXj0nhODjefm-APTOH2FNIGmifZ5lStIrR_j3xSxELl_YUqnbbm3k84vTqEqysXhiQ1iUcVcgBM645xLRIbsoJ9bTMBRzd_BeqoRw75SwyYr6NKcUBw5AIu3q6_9_1ZmNW9xI4Xw-BmGqMQ9zk9nCfFFedl6sauarYlDC_jbC0BMO"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 rounded-r-lg border-r-2 border-primary dark:border-primary-fixed bg-background dark:bg-tertiary-container flex-col p-6 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)]">
+<div class="mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-on-primary font-bold">K</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary dark:text-on-primary">KRONE</h1>
+<p class="font-label-sm text-label-sm text-outline">AI Chief of Staff</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container dark:hover:bg-on-secondary-container rounded-full px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container dark:hover:bg-on-secondary-container rounded-full px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-md text-label-md">Strategy</span>
+</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container dark:hover:bg-on-secondary-container rounded-full px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="font-label-md text-label-md">Meetings</span>
+</a>
+<a class="bg-primary dark:bg-primary-fixed text-on-primary dark:text-on-primary-fixed rounded-full px-4 py-2 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-md text-label-md font-bold">Intelligence</span>
+</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container dark:hover:bg-on-secondary-container rounded-full px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-md text-label-md">Network</span>
+</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed hover:bg-secondary-container dark:hover:bg-on-secondary-container rounded-full px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<button class="mt-auto w-full bg-surface-container-high border-2 border-primary text-primary px-4 py-3 rounded-full font-label-bold text-label-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+            New Initiative
+        </button>
+<div class="mt-6 pt-6 border-t border-outline-variant flex flex-col gap-2">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="md:ml-64 pt-24 pb-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-12">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-2">What you're best at</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+                Based on 12 projects you've finished lately.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Top Skill Focus -->
+<div class="md:col-span-8 brutalist-card p-8 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary opacity-10 rounded-bl-full -mr-10 -mt-10"></div>
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-primary mb-6">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-label-bold text-label-bold text-primary">Primary Strength</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-4">Strategic Execution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                        You consistently translate high-level goals into actionable, trackable milestones. Your completion rate for complex initiatives is exceptional.
+                    </p>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant flex items-end gap-8">
+<div>
+<span class="font-headline-xl text-headline-xl text-secondary block">94%</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Success Rate</span>
+</div>
+<div>
+<span class="font-headline-xl text-headline-xl text-primary block">8</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Key Projects</span>
+</div>
+</div>
+</div>
+<!-- Skill Tags -->
+<div class="md:col-span-4 brutalist-card p-8 flex flex-col">
+<h4 class="font-title-md text-title-md mb-6 border-b-2 border-primary pb-2 inline-block">Core Competencies</h4>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 bg-primary text-on-primary rounded-full font-label-bold text-label-bold">Data Analysis</span>
+<span class="px-4 py-2 bg-surface-container-high border-2 border-primary rounded-full font-label-bold text-label-bold">Team Alignment</span>
+<span class="px-4 py-2 bg-secondary text-on-primary rounded-full font-label-bold text-label-bold">Risk Mitigation</span>
+<span class="px-4 py-2 bg-surface-container-high border-2 border-primary rounded-full font-label-bold text-label-bold">Resource Allocation</span>
+<span class="px-4 py-2 bg-surface-container-high border-2 border-primary rounded-full font-label-bold text-label-bold">Stakeholder Comms</span>
+</div>
+</div>
+<!-- Activity Distribution -->
+<div class="md:col-span-12 brutalist-card p-8 mt-4">
+<h4 class="font-title-md text-title-md mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined">pie_chart</span>
+                    Time Investment by Skill
+                </h4>
+<div class="flex flex-col gap-6">
+<!-- Bar 1 -->
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-bold text-label-bold">Strategic Planning</span>
+<span class="font-label-bold text-label-bold">45%</span>
+</div>
+<div class="h-4 w-full bg-surface-container-high rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-secondary rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-bold text-label-bold">Operational Oversight</span>
+<span class="font-label-bold text-label-bold">30%</span>
+</div>
+<div class="h-4 w-full bg-surface-container-high rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-primary rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-bold text-label-bold">Direct Execution</span>
+<span class="font-label-bold text-label-bold">25%</span>
+</div>
+<div class="h-4 w-full bg-surface-container-high rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-outline rounded-full" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

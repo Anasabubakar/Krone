@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Security &amp; Privacy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#1c1b1b",
+                    "primary": "#000000",
+                    "on-surface": "#1a1c1b",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-tertiary-fixed": "#002113",
+                    "on-tertiary-container": "#009668",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#858383",
+                    "on-secondary-fixed": "#001551",
+                    "surface": "#f9f9f7",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-surface": "#2f3130",
+                    "surface-dim": "#dadad8",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e2e3e1",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-secondary-container": "#e4e7ff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f1f1ef",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "surface-tint": "#5f5e5e",
+                    "on-surface-variant": "#444748",
+                    "on-background": "#1a1c1b",
+                    "inverse-primary": "#c8c6c5",
+                    "background": "#f9f9f7",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "secondary": "#0041c9",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#1c1b1b",
+                    "outline": "#747878",
+                    "tertiary-container": "#002113",
+                    "tertiary": "#000000",
+                    "secondary-container": "#0356ff",
+                    "surface-container": "#eeeeec",
+                    "outline-variant": "#c4c7c7",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container-highest": "#e2e3e1",
+                    "surface-bright": "#f9f9f7",
+                    "surface-container-low": "#f4f4f2",
+                    "surface-container-high": "#e8e8e6",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#0039b3",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "48px",
+                    "unit": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #F7F7F5; }
+        .egg-card {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 3rem; /* Extreme radius for egg geometry */
+        }
+        .egg-button {
+            border-radius: 9999px;
+            border: 2px solid #000000;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #009668; /* Emerald */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #009668; /* Emerald */
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        
+        .toggle-label {
+            width: 3rem;
+            height: 1.5rem;
+            background-color: #e2e3e1;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            border: 2px solid #000000;
+        }
+        .toggle-label:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1rem;
+            height: 1rem;
+            background-color: #000000;
+            border-radius: 50%;
+            transition: transform 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-primary font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full flex-col p-6 bg-background border-r-2 border-primary w-64 z-40">
+<div class="mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden bg-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-4xl mt-1 ml-1 text-primary">account_circle</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Krone</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Chief of Staff</div>
+</div>
+</div>
+<button class="mb-8 w-full py-3 px-4 bg-primary text-on-primary font-label-bold text-label-bold rounded-full egg-button flex items-center justify-center gap-2 hover:bg-inverse-surface transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Initiative
+        </button>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container-high transition-colors rounded-full font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container-high transition-colors rounded-full font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+                Conversation
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container-high transition-colors rounded-full font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">fingerprint</span>
+                Identity
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container-high transition-colors rounded-full font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">timeline</span>
+                Timeline
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container-high transition-colors rounded-full font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">database</span>
+                Memory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface hover:bg-surface-container-high transition-colors rounded-full font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">hub</span>
+                Network
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary rounded-full border-2 border-primary font-title-md text-title-md translate-x-1 transition-transform duration-200 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- TopNavBar (Mobile & Desktop Header Area) -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-30 flex justify-between items-center px-6 md:px-8 h-20 bg-background/80 backdrop-blur-md border-b-2 border-primary">
+<div class="md:hidden font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Krone</div>
+<div class="hidden md:block"></div> <!-- Spacer for desktop -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center bg-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+<button class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center bg-surface hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border border-primary"></span>
+</button>
+<button class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center bg-surface hover:bg-surface-container-high transition-colors md:hidden">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-20 md:ml-64 p-6 md:p-12 max-w-container-max mx-auto w-full flex flex-col gap-8 pb-32 md:pb-12">
+<header class="mb-4">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">Security &amp; Privacy</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Manage your data sharing, encryption status, and account access with absolute precision.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Safety Status (Hero Card) -->
+<section class="md:col-span-12 egg-card p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 bg-surface-container-lowest">
+<div class="flex items-start gap-6">
+<div class="w-16 h-16 rounded-full border-2 border-primary bg-on-tertiary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">shield_locked</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">System Secure</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Your Chief of Staff operates under end-to-end encryption. All core data remains on-device or in isolated enclaves.</p>
+</div>
+</div>
+<button class="egg-button bg-surface px-6 py-3 font-label-bold text-label-bold flex items-center gap-2 hover:bg-surface-container-high transition-colors whitespace-nowrap">
+                    View Audit Log
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</section>
+<!-- Your Data -->
+<section class="md:col-span-7 egg-card p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between border-b border-primary-fixed pb-4">
+<h3 class="font-title-md text-title-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">database</span>
+                        Your Data
+                    </h3>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between p-4 rounded-3xl border-2 border-primary-fixed hover:border-primary transition-colors">
+<div>
+<div class="font-label-bold text-label-bold text-primary">Contextual Memory</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Allow Krone to learn from past decisions</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-3xl border-2 border-primary-fixed hover:border-primary transition-colors">
+<div>
+<div class="font-label-bold text-label-bold text-primary">Location Intelligence</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Required for logistical proactive alerts</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Needed Card -->
+<section class="md:col-span-5 egg-card p-8 bg-error-container/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-title-md text-title-md text-error">Action Needed</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">A new device was authorized yesterday. Please verify this session to maintain secure operations.</p>
+</div>
+<button class="egg-button bg-error text-on-error px-6 py-3 font-label-bold text-label-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                    Verify Device
+                </button>
+</section>
+<!-- Who can see what -->
+<section class="md:col-span-12 egg-card p-8">
+<div class="flex items-center justify-between border-b border-primary-fixed pb-4 mb-6">
+<h3 class="font-title-md text-title-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">visibility</span>
+                        Who can see what
+                    </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-6 rounded-3xl border-2 border-primary-fixed flex flex-col items-start gap-4 hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div>
+<div class="font-label-bold text-label-bold text-primary mb-1">Network Delegates</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">3 Active Members</div>
+</div>
+</div>
+<div class="p-6 rounded-3xl border-2 border-primary-fixed flex flex-col items-start gap-4 hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<div class="font-label-bold text-label-bold text-primary mb-1">Connected Integrations</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">5 Authorized Apps</div>
+</div>
+</div>
+<div class="p-6 rounded-3xl border-2 border-primary-fixed flex flex-col items-start gap-4 hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div>
+<div class="font-label-bold text-label-bold text-primary mb-1">Public Profile</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Restricted Visibility</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-background border-t-2 border-primary h-20 flex justify-around items-center px-4 z-40 pb-safe">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-label-sm text-[10px]">Timeline</span>
+</a>
+<!-- FAB placeholder in center -->
+<div class="w-12 h-12 -mt-8"></div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-sm text-[10px]">Memory</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary font-bold p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-[10px]">Settings</span>
+</a>
+</nav>
+<!-- Mobile FAB -->
+<button class="md:hidden fixed bottom-10 left-1/2 -translate-x-1/2 w-14 h-14 bg-primary text-on-primary rounded-full border-2 border-primary flex items-center justify-center shadow-[0_4px_14px_0_rgba(0,0,0,0.39)] z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

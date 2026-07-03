@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Conversation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#e4e7ff",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1c1b",
+                        "on-tertiary-fixed": "#002113",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "primary-fixed": "#e5e2e1",
+                        "outline": "#747878",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-container": "#0356ff",
+                        "surface-container": "#eeeeec",
+                        "on-secondary-fixed": "#001551",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "tertiary-container": "#002113",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container-high": "#e8e8e6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-primary-container": "#858383",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e3e1",
+                        "secondary": "#0041c9",
+                        "surface-tint": "#5f5e5e",
+                        "on-surface-variant": "#444748",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-on-surface": "#f1f1ef",
+                        "surface-bright": "#f9f9f7",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1a1c1b",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000000",
+                        "surface-container-low": "#f4f4f2",
+                        "surface": "#f9f9f7",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e3e1",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "background": "#f9f9f7",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-dim": "#dadad8",
+                        "on-tertiary-container": "#009668",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474646"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .egg-bubble { border-radius: 2rem 2rem 2rem 0; }
+        .egg-bubble-user { border-radius: 2rem 2rem 0 2rem; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- Side Navigation (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary bg-background py-8 z-20 shrink-0">
+<div class="px-6 mb-12">
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary">Krone</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">AI Chief of Staff</p>
+</div>
+<div class="flex-1 overflow-y-auto space-y-2">
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="bg-primary text-on-primary rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">chat_bubble</span>
+<span class="font-label-bold text-label-bold">Conversation</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">fingerprint</span>
+<span class="font-label-bold text-label-bold">Identity</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">history</span>
+<span class="font-label-bold text-label-bold">Timeline</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">psychology</span>
+<span class="font-label-bold text-label-bold">Memory</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full group" href="#">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-8">
+<button class="w-full bg-primary text-on-primary font-label-bold text-label-bold rounded-full py-4 px-6 flex justify-center items-center gap-2 hover:bg-surface-tint transition-colors active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                New Initiative
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen relative">
+<!-- Top App Bar (Mobile only, replacing SideNav on small screens) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile w-full h-20 border-b-2 border-primary bg-surface z-20 shrink-0">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">Krone</h1>
+<div class="flex gap-4">
+<button class="text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Conversation Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface-container-low p-4 md:p-8 flex flex-col pb-32">
+<div class="max-w-4xl mx-auto w-full space-y-8 mt-auto flex flex-col justify-end min-h-full">
+<!-- Timestamp -->
+<div class="text-center font-label-sm text-label-sm text-outline-variant">
+                    Today, 9:41 AM
+                </div>
+<!-- User Message -->
+<div class="flex flex-col items-end gap-2">
+<div class="bg-surface border-2 border-primary p-6 egg-bubble-user max-w-[85%] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+<p class="font-body-lg text-body-lg text-primary">Break down my professional narrative over the last year.</p>
+</div>
+</div>
+<!-- AI Reasoning Block -->
+<div class="flex flex-col items-start gap-2 max-w-[85%]">
+<div class="flex items-center gap-3 ml-2 mb-1 cursor-pointer group" onclick="document.getElementById('reasoning-details').classList.toggle('hidden'); document.getElementById('reasoning-icon').classList.toggle('rotate-180');">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-sm">psychology</span>
+</div>
+<span class="font-label-bold text-label-bold text-outline group-hover:text-primary transition-colors">Agent Reasoning (3 steps)</span>
+<span class="material-symbols-outlined text-outline text-sm transition-transform duration-300" id="reasoning-icon">expand_more</span>
+</div>
+<div class="hidden pl-12 space-y-3 border-l-2 border-outline-variant ml-6 py-2" id="reasoning-details">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm mt-1">check_circle</span>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Analyzed GitHub Commits</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Scanned 432 commits across 8 repositories.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm mt-1">check_circle</span>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Cross-referenced LinkedIn Updates</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Extracted key milestones and role transitions.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-1 animate-pulse">sync</span>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Synthesizing Narrative</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Mapping technical output to leadership growth.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex flex-col items-start gap-2">
+<div class="bg-primary text-on-primary p-6 egg-bubble max-w-[90%] shadow-[4px_4px_0px_0px_rgba(200,198,197,0.5)]">
+<div class="prose prose-invert max-w-none font-body-md text-body-md space-y-6">
+<p class="font-title-md text-title-md font-bold mb-4">Your Professional Narrative: The Transition to Strategic Leadership</p>
+<p>Over the past 12 months, your professional trajectory has shifted definitively from individual technical contribution to strategic architectural oversight. The data indicates a clear narrative of scaling impact.</p>
+<!-- Evidence Blocks -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+<!-- GitHub Insight -->
+<div class="bg-surface-container-lowest text-primary p-4 border-2 border-primary rounded-xl flex flex-col gap-3 hover:bg-secondary-fixed transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">code</span>
+<span class="font-label-bold text-label-bold">GitHub Analysis</span>
+</div>
+<span class="bg-on-tertiary-container text-on-primary px-2 py-1 rounded-full font-label-sm text-[10px] uppercase tracking-wider">98% Match</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant">Commit patterns show a 65% decrease in feature work, replaced by infrastructural refactoring and PR reviews.</p>
+</div>
+<!-- LinkedIn Insight -->
+<div class="bg-surface-container-lowest text-primary p-4 border-2 border-primary rounded-xl flex flex-col gap-3 hover:bg-secondary-fixed transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">work</span>
+<span class="font-label-bold text-label-bold">LinkedIn Insights</span>
+</div>
+<span class="bg-on-tertiary-container text-on-primary px-2 py-1 rounded-full font-label-sm text-[10px] uppercase tracking-wider">92% Match</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant">Network engagement shifted towards high-level system design posts, correlating with recent endorsements.</p>
+</div>
+</div>
+<p>To crystallize this narrative for upcoming discussions, I recommend framing your impact not by lines of code shipped, but by the performance multipliers you've implemented across the engineering team.</p>
+</div>
+<!-- Action Chips -->
+<div class="flex flex-wrap gap-3 mt-6 pt-4 border-t border-primary-fixed-dim/30">
+<button class="bg-transparent border border-primary-fixed text-primary-fixed font-label-bold text-label-bold rounded-full px-4 py-2 hover:bg-primary-fixed hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">edit_document</span> Draft Summary
+                            </button>
+<button class="bg-transparent border border-primary-fixed text-primary-fixed font-label-bold text-label-bold rounded-full px-4 py-2 hover:bg-primary-fixed hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">share</span> Share to Profile
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Input Area (Fixed Bottom) -->
+<div class="absolute bottom-0 left-0 right-0 bg-surface/95 backdrop-blur-md border-t-2 border-primary p-4 md:px-margin-desktop md:py-6 z-30">
+<div class="max-w-4xl mx-auto flex items-center gap-4">
+<button class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center shrink-0 hover:bg-surface-container-high transition-colors active:scale-95 text-primary">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<div class="flex-1 relative group">
+<input class="w-full bg-surface-container-high border-2 border-primary rounded-full py-4 pl-6 pr-14 font-body-lg text-body-lg text-primary focus:outline-none focus:ring-4 focus:ring-secondary/20 focus:border-secondary transition-all placeholder:text-outline-variant" placeholder="Command Krone..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors active:scale-90">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

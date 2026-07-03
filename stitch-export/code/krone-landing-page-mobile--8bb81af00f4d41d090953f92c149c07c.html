@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Your career, updated everywhere</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1c1b1b",
+                        "surface-container-highest": "#e2e3e1",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f4f2",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#e8e8e6",
+                        "primary": "#000000",
+                        "surface-variant": "#e2e3e1",
+                        "secondary-fixed": "#dce1ff",
+                        "secondary-container": "#0356ff",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary-container": "#002113",
+                        "on-surface-variant": "#444748",
+                        "surface-bright": "#f9f9f7",
+                        "surface-tint": "#5f5e5e",
+                        "inverse-surface": "#2f3130",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#e4e7ff",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-tertiary-fixed": "#002113",
+                        "on-primary-container": "#858383",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadad8",
+                        "on-surface": "#1a1c1b",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "surface": "#f9f9f7",
+                        "outline": "#747878",
+                        "on-secondary-fixed": "#001551",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "on-tertiary-container": "#009668",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary": "#0041c9",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c4c7c7",
+                        "background": "#f9f9f7",
+                        "surface-container": "#eeeeec",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "primary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background border-b-2 border-primary flat no shadows z-50">
+<div class="flex justify-between items-center px-margin-mobile py-4 w-full max-w-container-max mx-auto">
+<button class="text-on-surface-variant transition-transform duration-100 active:scale-95 hover:bg-surface-container-low rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-xl text-headline-xl tracking-tighter text-primary">
+                KRONE
+            </div>
+<button class="text-on-surface-variant transition-transform duration-100 active:scale-95 hover:bg-surface-container-low rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-[768px] flex-1 px-margin-mobile py-8 flex flex-col gap-8 pb-32">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center gap-6 mt-4">
+<div class="w-32 h-32 rounded-[2rem] border-2 border-primary overflow-hidden bg-surface-container-lowest">
+<img alt="Krone Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk7y4gOiP2-YouE5is8Ek_oqBFl5h64MTv0zzr3zwHdfKmXz_ZHNyd4jtnQxGDu4A-iXq42Ftt_EEbtQwclqi0Me6DoKcBHsgFEuigA2at4j13QC7eYXpG_miFo6ZUQKZn7mEtGIolPwUZ3_ALmdj040fjbKFZQ256elXMAFeYFpbwsv0cEUcknq6B0qRH_vtOgmQibSm7YqP3oow-FtsLgIRjJbJLPFA1jCa9Okp2FBqp2gUxOKziaBmVNTsMmh0lMg"/>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary max-w-[400px]">
+                Your career, updated everywhere.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[300px]">
+                One source of truth for your professional life. We handle the syncing, you handle the living.
+            </p>
+<button class="mt-4 bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-full transition-transform active:scale-95 hover:bg-inverse-surface border-2 border-primary">
+                Start Your Sync
+            </button>
+</section>
+<!-- Features Bento -->
+<section class="flex flex-col gap-4 mt-8">
+<!-- Career Memory Card -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-6 flex flex-col gap-4 relative overflow-hidden group">
+<div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center bg-surface-container-low">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<h2 class="font-title-md text-title-md text-primary">Career Memory</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Store every milestone, promotion, and project in one secure place. Never lose track of your achievements again.
+                </p>
+</div>
+<!-- Auto-Sync Card -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-6 flex flex-col gap-4 relative overflow-hidden group">
+<div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center bg-surface-container-low">
+<span class="material-symbols-outlined text-primary">sync</span>
+</div>
+<h2 class="font-title-md text-title-md text-primary">Auto-Sync</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Update once, reflect everywhere. We seamlessly push your latest career details to all connected platforms.
+                </p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-lg border-t-2 border-primary bg-surface-container-lowest flat no shadows md:hidden">
+<div class="flex justify-around items-center px-4 py-3">
+<!-- Active Tab: Home -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 border-2 border-primary transition-all duration-200 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-bold text-label-bold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all duration-200 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold mt-1">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all duration-200 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined">fingerprint</span>
+<span class="font-label-bold text-label-bold mt-1">Identity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all duration-200 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold mt-1">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>

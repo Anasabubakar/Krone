@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Knowledge Graph</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-low": "#f4f4f2",
+                    "secondary": "#0041c9",
+                    "error": "#ba1a1a",
+                    "on-background": "#1a1c1b",
+                    "outline-variant": "#c4c7c7",
+                    "on-surface-variant": "#444748",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#1c1b1b",
+                    "surface-container-high": "#e8e8e6",
+                    "tertiary-container": "#002113",
+                    "surface-variant": "#e2e3e1",
+                    "tertiary": "#000000",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface": "#f9f9f7",
+                    "on-surface": "#1a1c1b",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-on-surface": "#f1f1ef",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-primary-container": "#858383",
+                    "background": "#f9f9f7",
+                    "on-tertiary-container": "#009668",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#e4e7ff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#0039b3",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#6ffbbe",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container": "#eeeeec",
+                    "inverse-surface": "#2f3130",
+                    "surface-container-highest": "#e2e3e1",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "primary": "#000000",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#747878",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "secondary-container": "#0356ff",
+                    "on-tertiary-fixed": "#002113",
+                    "on-secondary-fixed": "#001551",
+                    "surface-dim": "#dadad8",
+                    "surface-bright": "#f9f9f7",
+                    "secondary-fixed-dim": "#b6c4ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "48px",
+                    "unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-bold": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "title-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-xl": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-sm": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg-mobile": [
+                            "Hanken Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-bold": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "title-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F7F7F5;
+        }
+        
+        .neo-border {
+            border: 2px solid #111111;
+        }
+        
+        .graph-line {
+            stroke: #111111;
+            stroke-width: 2;
+            fill: none;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        
+        .graph-line.active {
+            opacity: 1;
+            stroke: #0041c9;
+            stroke-width: 3;
+        }
+        
+        .node {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .node:hover {
+            transform: scale(1.05);
+        }
+        
+        .node-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 65, 201, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 65, 201, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 65, 201, 0); }
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md bg-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary dark:border-outline-variant bg-background dark:bg-on-tertiary-container py-8 shrink-0 z-20">
+<div class="px-6 mb-12 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full neo-border bg-white flex items-center justify-center font-headline-lg text-primary font-black">K</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary dark:text-primary-fixed leading-none">Krone</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">AI Chief of Staff</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold">Conversation</span>
+</a>
+<a class="bg-primary dark:bg-primary-fixed text-on-primary dark:text-on-primary-fixed rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">fingerprint</span>
+<span class="font-label-bold text-label-bold">Identity</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-bold text-label-bold">Timeline</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-bold text-label-bold">Memory</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-8">
+<button class="w-full bg-primary text-on-primary rounded-full py-4 font-label-bold text-label-bold transition-transform hover:scale-95 active:scale-90">
+                New Initiative
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col relative h-full">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile w-full h-20 border-b-2 border-primary bg-surface z-20 shrink-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full neo-border bg-white flex items-center justify-center font-title-md text-primary font-black">K</div>
+<h1 class="font-title-md text-title-md font-black text-primary">Krone</h1>
+</div>
+<button class="w-10 h-10 neo-border rounded-full flex items-center justify-center bg-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Graph Container -->
+<div class="flex-1 relative overflow-hidden bg-surface-container-low" id="graph-container">
+<!-- Decorative Background Grid -->
+<div class="absolute inset-0 z-0 opacity-10" style="background-image: radial-gradient(#111 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- SVG Lines -->
+<svg class="absolute inset-0 w-full h-full z-0 pointer-events-none" id="graph-edges">
+<!-- Lines will be drawn here by JS -->
+</svg>
+<!-- Nodes -->
+<div class="absolute inset-0 z-10" id="nodes-layer">
+<!-- Central Node -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 node" data-id="center" id="node-center">
+<div class="w-24 h-24 rounded-full neo-border bg-white flex items-center justify-center flex-col gap-1 node-pulse z-20 relative">
+<span class="material-symbols-outlined text-[32px] text-secondary">person</span>
+<span class="font-label-bold text-label-bold text-xs">Self</span>
+</div>
+</div>
+<!-- Skill Nodes -->
+<div class="absolute top-[20%] left-[30%] node" data-id="skill-1" data-type="skill">
+<div class="px-6 py-3 rounded-full neo-border bg-[#e4e7ff] flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">code</span>
+<span class="font-label-bold text-label-bold">Engineering</span>
+</div>
+</div>
+<div class="absolute top-[75%] left-[25%] node" data-id="skill-2" data-type="skill">
+<div class="px-6 py-3 rounded-full neo-border bg-[#e4e7ff] flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">architecture</span>
+<span class="font-label-bold text-label-bold">System Design</span>
+</div>
+</div>
+<!-- Project Nodes -->
+<div class="absolute top-[30%] right-[25%] node" data-id="project-1" data-type="project">
+<div class="px-6 py-3 rounded-full neo-border bg-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+<span class="font-label-bold text-label-bold">Project Alpha</span>
+</div>
+</div>
+<div class="absolute top-[60%] right-[20%] node" data-id="project-2" data-type="project">
+<div class="px-6 py-3 rounded-full neo-border bg-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">database</span>
+<span class="font-label-bold text-label-bold">Data Lake V2</span>
+</div>
+</div>
+<!-- Company Nodes -->
+<div class="absolute top-[80%] left-[50%] -translate-x-1/2 node" data-id="company-1" data-type="company">
+<div class="px-6 py-3 rounded-full neo-border bg-[#eeeeec] flex items-center gap-2">
+<span class="material-symbols-outlined text-surface-tint">domain</span>
+<span class="font-label-bold text-label-bold">Acme Corp</span>
+</div>
+</div>
+</div>
+<!-- Controls Overlay -->
+<div class="absolute bottom-margin-desktop left-margin-desktop z-20 flex gap-2">
+<button class="w-12 h-12 rounded-full neo-border bg-white flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="w-12 h-12 rounded-full neo-border bg-white flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+<button class="w-12 h-12 rounded-full neo-border bg-white flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Node Details Panel (Sliding) -->
+<div class="absolute right-0 top-0 bottom-0 w-[400px] bg-white border-l-2 border-primary transform translate-x-full transition-transform duration-300 ease-in-out z-30 flex flex-col" id="details-panel">
+<!-- Header -->
+<div class="p-6 border-b-2 border-primary flex justify-between items-center bg-surface">
+<h2 class="font-title-md text-title-md font-bold">Node Details</h2>
+<button class="w-8 h-8 rounded-full neo-border flex items-center justify-center hover:bg-surface-container-highest transition-colors" id="close-panel">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<!-- Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Header Info -->
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-[2rem] neo-border flex items-center justify-center bg-[#e4e7ff]" id="detail-icon-container">
+<span class="material-symbols-outlined text-[32px] text-secondary" id="detail-icon">code</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" id="detail-type">Skill</span>
+<h3 class="font-headline-lg text-headline-lg font-bold leading-tight" id="detail-title">Engineering</h3>
+</div>
+</div>
+<hr class="border-t border-outline-variant opacity-50 mx-4"/>
+<!-- Metadata -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl neo-border bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Proficiency</span>
+<span class="font-title-md text-title-md font-bold text-secondary">Expert</span>
+</div>
+<div class="p-4 rounded-xl neo-border bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Connections</span>
+<span class="font-title-md text-title-md font-bold">12 Nodes</span>
+</div>
+</div>
+<!-- Description -->
+<div>
+<h4 class="font-label-bold text-label-bold mb-2">Summary</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Core capability established through 8+ years of hands-on technical execution. Strongly associated with backend architecture and scalable data pipelines.
+                    </p>
+</div>
+<!-- Connected Entities -->
+<div>
+<h4 class="font-label-bold text-label-bold mb-4">Related Entities</h4>
+<div class="space-y-3">
+<div class="p-3 rounded-full neo-border bg-white flex items-center justify-between hover:bg-surface cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+</div>
+<span class="font-label-bold text-label-bold">Project Alpha</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="p-3 rounded-full neo-border bg-white flex items-center justify-between hover:bg-surface cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+</div>
+<span class="font-label-bold text-label-bold">Acme Corp</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="p-6 border-t-2 border-primary bg-surface-container-lowest">
+<button class="w-full py-3 rounded-full neo-border font-label-bold text-label-bold hover:bg-primary hover:text-white transition-colors">
+                    Explore Context
+                </button>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const svg = document.getElementById('graph-edges');
+            const nodesLayer = document.getElementById('nodes-layer');
+            const nodes = document.querySelectorAll('.node');
+            const centerNode = document.getElementById('node-center');
+            const panel = document.getElementById('details-panel');
+            const closeBtn = document.getElementById('close-panel');
+            
+            // Connection mapping (simulated)
+            const connections = [
+                { source: 'center', target: 'skill-1' },
+                { source: 'center', target: 'skill-2' },
+                { source: 'center', target: 'project-1' },
+                { source: 'center', target: 'project-2' },
+                { source: 'center', target: 'company-1' },
+                { source: 'skill-1', target: 'project-1' },
+                { source: 'skill-2', target: 'project-2' }
+            ];
+
+            // Draw lines
+            function drawLines() {
+                svg.innerHTML = '';
+                
+                const nodeRects = {};
+                nodes.forEach(node => {
+                    const rect = node.getBoundingClientRect();
+                    const containerRect = nodesLayer.getBoundingClientRect();
+                    nodeRects[node.dataset.id] = {
+                        x: rect.left - containerRect.left + rect.width / 2,
+                        y: rect.top - containerRect.top + rect.height / 2
+                    };
+                });
+
+                connections.forEach(conn => {
+                    const source = nodeRects[conn.source];
+                    const target = nodeRects[conn.target];
+                    
+                    if (source && target) {
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        
+                        // Create curved path (bezier)
+                        const midX = (source.x + target.x) / 2;
+                        const d = `M ${source.x} ${source.y} Q ${midX} ${source.y}, ${midX} ${(source.y + target.y)/2} T ${target.x} ${target.y}`;
+                        
+                        path.setAttribute('d', d);
+                        path.setAttribute('class', `graph-line conn-${conn.source} conn-${conn.target}`);
+                        svg.appendChild(path);
+                    }
+                });
+            }
+
+            // Initial draw and redraw on resize
+            drawLines();
+            window.addEventListener('resize', drawLines);
+
+            // Node Interaction
+            nodes.forEach(node => {
+                node.addEventListener('click', (e) => {
+                    // Reset all lines
+                    document.querySelectorAll('.graph-line').forEach(l => l.classList.remove('active'));
+                    
+                    // Highlight connected lines
+                    const id = node.dataset.id;
+                    document.querySelectorAll(`.conn-${id}`).forEach(l => l.classList.add('active'));
+
+                    // Populate and open panel (Mock Data)
+                    if(id !== 'center') {
+                        const type = node.dataset.type;
+                        const titleText = node.querySelector('.text-label-bold').innerText;
+                        const iconText = node.querySelector('.material-symbols-outlined').innerText;
+                        
+                        document.getElementById('detail-type').innerText = type;
+                        document.getElementById('detail-title').innerText = titleText;
+                        document.getElementById('detail-icon').innerText = iconText;
+                        
+                        const iconContainer = document.getElementById('detail-icon-container');
+                        iconContainer.className = 'w-16 h-16 rounded-[2rem] neo-border flex items-center justify-center';
+                        
+                        if(type === 'skill') {
+                             iconContainer.classList.add('bg-[#e4e7ff]');
+                             document.getElementById('detail-icon').className = 'material-symbols-outlined text-[32px] text-secondary';
+                        } else if (type === 'project') {
+                             iconContainer.classList.add('bg-white');
+                             document.getElementById('detail-icon').className = 'material-symbols-outlined text-[32px] text-primary';
+                        } else {
+                             iconContainer.classList.add('bg-[#eeeeec]');
+                             document.getElementById('detail-icon').className = 'material-symbols-outlined text-[32px] text-surface-tint';
+                        }
+
+                        panel.classList.remove('translate-x-full');
+                    } else {
+                         panel.classList.add('translate-x-full');
+                    }
+                    
+                    e.stopPropagation();
+                });
+            });
+
+            // Close panel
+            closeBtn.addEventListener('click', () => {
+                panel.classList.add('translate-x-full');
+                document.querySelectorAll('.graph-line').forEach(l => l.classList.remove('active'));
+            });
+            
+            document.getElementById('graph-container').addEventListener('click', () => {
+                panel.classList.add('translate-x-full');
+                document.querySelectorAll('.graph-line').forEach(l => l.classList.remove('active'));
+            });
+        });
+    </script>
+</body></html>

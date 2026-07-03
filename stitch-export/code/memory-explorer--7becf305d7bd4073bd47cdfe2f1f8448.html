@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Memory Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#1b1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-container": "#848484",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#5e5e5e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed": "#e2e2e2",
+                        "primary-container": "#1b1b1b",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "background": "#f5f5f5", // Adjusted to match Level 0 Canvas rule
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary-container": "#616363",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#000000",
+                        "surface-dim": "#dadada",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-variant": "#e2e2e2",
+                        "inverse-surface": "#2f3131",
+                        "secondary-container": "#dfe0e0",
+                        "on-primary-container": "#848484",
+                        "primary": "#000000",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-fixed": "#e4e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "outline": "#7e7576",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "surface": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2.5rem", // Increased for extreme rounding
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "display-lg": ["Bricolage Grotesque"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    },
+                    "boxShadow": {
+                        'brutal': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'brutal-hover': '8px 8px 0px 0px rgba(0,0,0,1)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #F5F5F5; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Graph Styles */
+        .node { transition: all 0.3s ease; }
+        .node:hover { transform: scale(1.1); filter: drop-shadow(4px 4px 0px black); }
+        .node.active { stroke: #000; stroke-width: 3px; filter: drop-shadow(4px 4px 0px black); }
+        .edge { stroke: #c6c6c7; stroke-width: 2px; stroke-dasharray: 4 4; animation: dash 20s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -100; } }
+        
+        /* Custom Scrollbar for brutalist feel */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #f5f5f5; border-left: 2px solid #000; }
+        ::-webkit-scrollbar-thumb { background: #000; border-radius: 999px; border: 2px solid #f5f5f5; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 rounded-r-lg border-r-2 border-primary bg-background shadow-brutal z-50 p-container-padding">
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary">KRONE</h1>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest mt-1">AI Chief of Staff</p>
+</div>
+<div class="flex-1 space-y-2 mt-8">
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-md text-label-md">Strategy</span>
+</a>
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event_repeat">event_repeat</span>
+<span class="font-label-md text-label-md">Meetings</span>
+</a>
+<a class="bg-primary text-on-primary rounded-full px-4 py-2 flex items-center gap-3 scale-95 active:scale-90 transition-transform duration-150 shadow-brutal" href="#">
+<span class="material-symbols-outlined icon-fill" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">Intelligence</span>
+</a>
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-label-md text-label-md">Network</span>
+</a>
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto space-y-4">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-4 rounded-full border-2 border-primary shadow-brutal hover:shadow-brutal-hover transition-all duration-200 uppercase tracking-widest">
+                New Initiative
+            </button>
+<div class="flex flex-col gap-2 pt-4 border-t-2 border-primary">
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="text-secondary hover:text-primary px-4 py-2 flex items-center gap-3 transition-colors hover:bg-secondary-container rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Account</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 h-full relative flex flex-col">
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-20 z-40 bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop border-b-2 border-transparent">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary hidden md:block">Memory Graph</h2>
+<!-- Search Input -->
+<div class="relative w-full max-w-md ml-0 md:ml-8 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface border-2 border-primary rounded-full py-3 pl-12 pr-4 font-body-md text-primary placeholder-secondary focus:outline-none focus:shadow-brutal transition-all duration-200" placeholder="Explore Knowledge Graph..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-4">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Focus Mode</a>
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Analytic Engine</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-secondary-container text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-secondary-container text-primary transition-colors hidden sm:block">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md border-2 border-primary shadow-brutal hover:shadow-brutal-hover transition-all duration-200 uppercase tracking-widest hidden md:block">
+                        Deploy AI
+                    </button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden ml-2 bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="flex-1 mt-20 relative overflow-hidden bg-surface-container-low" id="graph-container">
+<!-- Graph Visualization Placeholder (SVG for simplicity in HTML, typically Canvas/WebGL) -->
+<svg class="absolute inset-0 w-full h-full" id="knowledge-graph">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<circle cx="2" cy="2" fill="#dfe0e0" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+<!-- Edges -->
+<line class="edge" x1="30%" x2="50%" y1="40%" y2="50%"></line>
+<line class="edge" x1="50%" x2="70%" y1="50%" y2="30%"></line>
+<line class="edge" x1="50%" x2="60%" y1="50%" y2="70%"></line>
+<line class="edge" x1="30%" x2="20%" y1="40%" y2="60%"></line>
+<!-- Nodes -->
+<g class="node cursor-pointer" onclick="togglePanel('node-1')" transform="translate(30%, 40%)">
+<circle fill="#ffffff" r="32" stroke="#000000" stroke-width="2"></circle>
+<text dy="4" fill="#000" font-family="Material Symbols Outlined" font-size="24" text-anchor="middle">work</text>
+<text class="font-label-md text-label-md fill-primary font-bold" text-anchor="middle" y="48">Project Alpha</text>
+</g>
+<g class="node active cursor-pointer" onclick="togglePanel('node-main')" transform="translate(50%, 50%)">
+<circle fill="#000000" r="48" stroke="#000000" stroke-width="2"></circle>
+<text class="icon-fill" dy="6" fill="#fff" font-family="Material Symbols Outlined" font-size="32" text-anchor="middle">psychology</text>
+<text class="font-label-md text-label-md fill-primary font-bold" text-anchor="middle" y="70">Core Competency</text>
+</g>
+<g class="node cursor-pointer" onclick="togglePanel('node-2')" transform="translate(70%, 30%)">
+<circle fill="#ffffff" r="28" stroke="#000000" stroke-width="2"></circle>
+<text dy="4" fill="#000" font-family="Material Symbols Outlined" font-size="20" text-anchor="middle">domain</text>
+<text class="font-label-md text-label-md fill-primary font-bold" text-anchor="middle" y="42">Tech Corp</text>
+</g>
+<g class="node cursor-pointer" onclick="togglePanel('node-3')" transform="translate(60%, 70%)">
+<circle fill="#ffffff" r="24" stroke="#000000" stroke-width="2"></circle>
+<text dy="4" fill="#000" font-family="Material Symbols Outlined" font-size="18" text-anchor="middle">group</text>
+<text class="font-label-md text-label-md fill-primary font-bold" text-anchor="middle" y="38">Team Omega</text>
+</g>
+</svg>
+<!-- Controls Overlay -->
+<div class="absolute bottom-8 left-8 flex gap-4">
+<div class="bg-surface border-2 border-primary rounded-full flex p-1 shadow-brutal">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-secondary-container transition-colors border-l-2 border-transparent">
+<span class="material-symbols-outlined" data-icon="zoom_out">zoom_out</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-secondary-container transition-colors border-l-2 border-transparent">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+</div>
+</div>
+<!-- Filter Pills -->
+<div class="absolute top-6 left-8 flex gap-3 flex-wrap max-w-lg">
+<span class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md border-2 border-primary shadow-brutal cursor-pointer">All Nodes</span>
+<span class="bg-surface text-primary px-4 py-2 rounded-full font-label-md text-label-md border-2 border-primary hover:shadow-brutal transition-shadow cursor-pointer">Projects</span>
+<span class="bg-surface text-primary px-4 py-2 rounded-full font-label-md text-label-md border-2 border-primary hover:shadow-brutal transition-shadow cursor-pointer">Skills</span>
+<span class="bg-surface text-primary px-4 py-2 rounded-full font-label-md text-label-md border-2 border-primary hover:shadow-brutal transition-shadow cursor-pointer">Entities</span>
+</div>
+</div>
+<!-- Detail Side Panel (Glassmorphism / Brutalist Hybrid) -->
+<aside class="absolute top-20 right-0 h-[calc(100%-5rem)] w-96 bg-surface border-l-2 border-y-2 border-primary rounded-l-3xl shadow-brutal transform translate-x-0 transition-transform duration-300 ease-in-out flex flex-col overflow-hidden z-30" id="detail-panel">
+<div class="p-6 border-b-2 border-primary flex justify-between items-start bg-surface-container-low">
+<div>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-xs uppercase tracking-widest border border-primary mb-3 inline-block">Skill Node</span>
+<h3 class="font-headline-lg text-2xl font-bold text-primary leading-tight">Core Competency:<br/>Systems Architecture</h3>
+</div>
+<button class="p-2 bg-surface border-2 border-primary rounded-full hover:shadow-brutal transition-all" onclick="togglePanel()">
+<span class="material-symbols-outlined text-primary" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Metadata Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-2xl border-2 border-primary shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+<p class="font-label-md text-xs text-secondary uppercase mb-1">First Logged</p>
+<p class="font-body-md font-bold text-primary">Oct 2018</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl border-2 border-primary shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+<p class="font-label-md text-xs text-secondary uppercase mb-1">Confidence</p>
+<p class="font-body-md font-bold text-primary">High (94%)</p>
+</div>
+</div>
+<!-- Description -->
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest border-b-2 border-primary pb-2 mb-3">Context Synopsis</h4>
+<p class="font-body-md text-secondary leading-relaxed">
+                        Demonstrated ability to design highly scalable, fault-tolerant systems. Key driver in transitioning monolithic legacy structures into distributed microservices architectures during tenure at Tech Corp.
+                    </p>
+</div>
+<!-- Connected Evidence (List with Brutalist Pill container) -->
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest border-b-2 border-primary pb-2 mb-3">Connected Evidence</h4>
+<div class="border-2 border-primary rounded-3xl overflow-hidden bg-surface-container-lowest shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<div class="p-4 border-b-2 border-primary hover:bg-secondary-container transition-colors cursor-pointer flex gap-4 items-center">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary text-sm" data-icon="description">description</span>
+</div>
+<div>
+<p class="font-label-md font-bold text-primary">Q3 Architecture Review</p>
+<p class="font-body-md text-sm text-secondary">Document • 2021</p>
+</div>
+</div>
+<div class="p-4 border-b-2 border-primary hover:bg-secondary-container transition-colors cursor-pointer flex gap-4 items-center">
+<div class="w-10 h-10 bg-surface border-2 border-primary rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="link">link</span>
+</div>
+<div>
+<p class="font-label-md font-bold text-primary">API Gateway Implementation</p>
+<p class="font-body-md text-sm text-secondary">Project • 2022</p>
+</div>
+</div>
+<div class="p-4 hover:bg-secondary-container transition-colors cursor-pointer flex gap-4 items-center">
+<div class="w-10 h-10 bg-surface border-2 border-primary rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-label-md font-bold text-primary">Sarah Jenkins (CTO)</p>
+<p class="font-body-md text-sm text-secondary">Reference • Linked Entity</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-t-2 border-primary bg-surface">
+<button class="w-full bg-surface text-primary border-2 border-primary py-3 rounded-full font-label-md text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary hover:shadow-brutal transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+                    Edit Node Metadata
+                </button>
+</div>
+</aside>
+</main>
+<script>
+        // Simple script to toggle the detail panel for demonstration
+        let panelOpen = true;
+        const panel = document.getElementById('detail-panel');
+        
+        function togglePanel(nodeId) {
+            if (nodeId) {
+                // If clicking a node, ensure panel is open and simulate loading data
+                panel.classList.remove('translate-x-full');
+                panelOpen = true;
+                
+                // Reset all nodes
+                document.querySelectorAll('.node').forEach(n => {
+                    n.classList.remove('active');
+                    const circle = n.querySelector('circle');
+                    circle.setAttribute('fill', '#ffffff');
+                    const icon = n.querySelector('text[font-family]');
+                    if(icon) {
+                        icon.setAttribute('fill', '#000');
+                        icon.classList.remove('icon-fill');
+                    }
+                });
+                
+                // Highlight clicked node
+                const activeNode = event.currentTarget;
+                activeNode.classList.add('active');
+                const circle = activeNode.querySelector('circle');
+                circle.setAttribute('fill', '#000000');
+                const icon = activeNode.querySelector('text[font-family]');
+                if(icon) {
+                    icon.setAttribute('fill', '#ffffff');
+                    icon.classList.add('icon-fill');
+                }
+
+            } else {
+                // Close button clicked
+                if (panelOpen) {
+                    panel.classList.add('translate-x-full');
+                } else {
+                    panel.classList.remove('translate-x-full');
+                }
+                panelOpen = !panelOpen;
+            }
+        }
+    </script>
+</body></html>

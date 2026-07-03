@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone Evidence Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dce1ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#e4e7ff",
+                        "background": "#f9f9f7",
+                        "on-tertiary-container": "#009668",
+                        "surface-dim": "#dadad8",
+                        "surface-bright": "#f9f9f7",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-container": "#0356ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e3e1",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-high": "#e8e8e6",
+                        "on-surface-variant": "#444748",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c4c7c7",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f4f2",
+                        "secondary": "#0041c9",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1ef",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#858383",
+                        "surface": "#f9f9f7",
+                        "on-surface": "#1a1c1b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#002113",
+                        "surface-variant": "#e2e3e1",
+                        "tertiary": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "unit": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            background-color: #f9f9f7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar Mobile -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-background border-b-2 border-primary dark:border-primary-fixed">
+<div class="flex justify-between items-center px-margin-mobile md:px-gutter py-4 w-full max-w-container-max mx-auto">
+<button class="w-12 h-12 flex items-center justify-center rounded-full border-2 border-primary hover:bg-surface-container active:translate-y-0.5 transition-transform duration-100 bg-surface">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black tracking-tighter text-primary dark:text-on-primary-fixed">KRONE</h1>
+<div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden flex items-center justify-center bg-surface-container hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-100 cursor-pointer">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a young professional in a light-mode setting. They are wearing modern, minimalist business casual attire. The background is a stark, clean off-white wall. The lighting is soft and even, typical of a high-end corporate headshot, with a focus on a calm, confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhEwfPIViK69UWt1ilcmDZGoGyEam6Jiz2Z5KpJuQDA34zOJF2PLhfYeVyQ8INU2ptlzSiJ18jfrIcSCXYycGh4Ns3fx52r1PObsTMhyKsqyI297TjR3z_TGm9Q0ELxwdu4QBDVoaFoWQCTyLO9MTrgPMUGsHEiOQ6AACVtq9E-KpmjetuVnfOS1uTeb63vw5_6ztQG88_94_C3oYPQNzLG88gggNdn6ETQLpS2tBRH0SJ-N9xRIYY"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-8 pb-12">
+<!-- Header Section -->
+<div class="mb-8">
+<div class="inline-flex items-center space-x-2 bg-secondary-fixed/20 text-on-secondary-fixed px-3 py-1 rounded-full border-2 border-primary mb-4">
+<span class="material-symbols-outlined text-[16px]">robot_2</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">AI Detected</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary mb-2">Pending Evidence</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Review and approve these career milestones detected from your connected platforms to update your network graph.</p>
+</div>
+<!-- Evidence Cards List -->
+<div class="flex flex-col gap-6">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border-2 border-primary rounded-xl p-5 md:p-6 transition-all hover:translate-y-[-2px]">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant">GitHub Integration</p>
+<p class="font-label-sm text-label-sm text-outline">Detected 2h ago</p>
+</div>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-2">Merged Core Authentication Rewrite</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">You merged a major PR replacing the legacy OAuth flow with a modern JWT-based system, reducing latency by 40% across 3 microservices.</p>
+<div class="flex items-center gap-3 w-full">
+<button class="flex-1 bg-primary text-on-primary rounded-full py-3 px-4 font-label-bold text-label-bold border-2 border-primary hover:bg-surface-tint transition-colors active:scale-[0.98]">
+                        Approve
+                    </button>
+<button class="flex-1 bg-surface-container-lowest text-primary rounded-full py-3 px-4 font-label-bold text-label-bold border-2 border-primary hover:bg-surface-container transition-colors active:scale-[0.98]">
+                        Edit
+                    </button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border-2 border-primary rounded-xl p-5 md:p-6 transition-all hover:translate-y-[-2px]">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant">Work Email</p>
+<p class="font-label-sm text-label-sm text-outline">Detected yesterday</p>
+</div>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-2">Led Q3 Strategy Alignment Sync</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">Based on email thread analysis, you successfully facilitated the Q3 alignment meeting, resulting in sign-off on the new enterprise tier pricing model from 4 stakeholders.</p>
+<div class="flex items-center gap-3 w-full">
+<button class="flex-1 bg-primary text-on-primary rounded-full py-3 px-4 font-label-bold text-label-bold border-2 border-primary hover:bg-surface-tint transition-colors active:scale-[0.98]">
+                        Approve
+                    </button>
+<button class="flex-1 bg-surface-container-lowest text-primary rounded-full py-3 px-4 font-label-bold text-label-bold border-2 border-primary hover:bg-surface-container transition-colors active:scale-[0.98]">
+                        Edit
+                    </button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest border-2 border-primary rounded-xl p-5 md:p-6 transition-all hover:translate-y-[-2px]">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">forum</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant">Slack Integration</p>
+<p class="font-label-sm text-label-sm text-outline">Detected 2 days ago</p>
+</div>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-2">Resolved Critical Database Outage</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">You coordinated the incident response for the primary DB failover, restoring service within 15 minutes and documenting the post-mortem.</p>
+<div class="flex items-center gap-3 w-full">
+<button class="flex-1 bg-primary text-on-primary rounded-full py-3 px-4 font-label-bold text-label-bold border-2 border-primary hover:bg-surface-tint transition-colors active:scale-[0.98]">
+                        Approve
+                    </button>
+<button class="flex-1 bg-surface-container-lowest text-primary rounded-full py-3 px-4 font-label-bold text-label-bold border-2 border-primary hover:bg-surface-container transition-colors active:scale-[0.98]">
+                        Edit
+                    </button>
+</div>
+</article>
+</div>
+<!-- Empty State (Hidden by default, shown for example of the design pattern) -->
+<div class="hidden flex flex-col items-center justify-center py-16 px-4 text-center border-2 border-dashed border-outline-variant rounded-xl mt-8">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-outline text-[32px]">check_circle</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-2">All Caught Up</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[250px]">Krone hasn't detected any new career milestones. Keep up the great work.</p>
+</div>
+</main>
+<!-- BottomNavBar Mobile -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-background dark:bg-background border-t-2 border-primary dark:border-primary-fixed md:hidden">
+<button class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container rounded-lg px-4 py-2 border-2 border-primary active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined mb-1">verified</span>
+<span class="font-label-bold text-label-bold">Evidence</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">send_and_archive</span>
+<span class="font-label-bold text-label-bold">Publish</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">difference</span>
+<span class="font-label-bold text-label-bold">Updates</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">hub</span>
+<span class="font-label-bold text-label-bold">Graph</span>
+</button>
+</nav>
+<!-- FAB (Floating Action Button) - Contextual for adding manual evidence -->
+<button class="fixed bottom-28 right-4 w-14 h-14 bg-primary text-on-primary rounded-full border-2 border-primary flex items-center justify-center shadow-none hover:bg-surface-tint active:scale-95 transition-all z-40 md:bottom-8 md:right-8">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Diff Viewer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dce1ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#e4e7ff",
+                        "background": "#f9f9f7",
+                        "on-tertiary-container": "#009668",
+                        "surface-dim": "#dadad8",
+                        "surface-bright": "#f9f9f7",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-container": "#0356ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e3e1",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-high": "#e8e8e6",
+                        "on-surface-variant": "#444748",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c4c7c7",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f4f2",
+                        "secondary": "#0041c9",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1ef",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#858383",
+                        "surface": "#f9f9f7",
+                        "on-surface": "#1a1c1b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#002113",
+                        "surface-variant": "#e2e3e1",
+                        "tertiary": "#000000"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "unit": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-bold": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "title-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "headline-xl": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom styles for diff highlighting */
+        .diff-remove {
+            background-color: theme('colors.error-container');
+            color: theme('colors.on-error-container');
+            text-decoration: line-through;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        .diff-add {
+            background-color: theme('colors.tertiary-fixed');
+            color: theme('colors.on-tertiary-fixed');
+            padding: 0 2px;
+            border-radius: 2px;
+            font-weight: 600;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased pb-24 selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-background border-b-2 border-primary dark:border-primary-fixed flat no shadows z-40">
+<div class="flex justify-between items-center px-gutter py-4 w-full max-w-container-max mx-auto">
+<button class="text-primary dark:text-on-primary-fixed active:translate-y-0.5 transition-transform duration-100 hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-black tracking-tighter text-primary dark:text-on-primary-fixed">KRONE</h1>
+<button class="active:translate-y-0.5 transition-transform duration-100">
+<img alt="User profile avatar" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="A small, circular avatar portrait of an executive professional, minimalist background, high contrast black and white lighting, emphasizing clean neo-brutalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb6DY1pYt5ibZ3ScMzmSug2w5grMrXi4CMVHekkLFWUyfX8EcMy9YzpJtEwGTRBl4dHJ5J7HwhLNM8YrDKfDTkGVMtTmXX9BaLpRTvHXDwiGM_VIEVbHm_43XSSO0qi2-q8kqwW8HkvH8iI-13aLo1Ri5446JlB23s58qocybAZJYFuH2fRhXq29lY-G7xoLWNYtNPc8l2IQPWs8fSCNJ9iWjURSeFtbLSgLp63F7IibcIbCXrjKKC"/>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-8 pb-32">
+<!-- Header Section -->
+<div class="mb-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border-2 border-primary mb-4">
+<span class="material-symbols-outlined text-sm">difference</span>
+<span class="font-label-bold text-label-bold uppercase">Updates Suggested</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold leading-tight mb-2">Review Profile Changes</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Krone AI has analyzed your recent project completions and suggested optimizations to your executive summary to better highlight strategic impact.</p>
+</div>
+<!-- Diff Cards Container -->
+<div class="space-y-6">
+<!-- Original Content Card -->
+<div class="bg-surface-container-lowest rounded-[2rem] border-2 border-primary p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 bg-surface-container-highest border-l-2 border-b-2 border-primary px-4 py-1 rounded-bl-xl font-label-bold text-label-bold uppercase text-on-surface-variant">
+                    Original
+                </div>
+<h3 class="font-title-md text-title-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">history</span>
+                    Current Summary
+                </h3>
+<div class="font-body-md text-body-md text-on-surface leading-relaxed p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+                    Spearheaded the redesign of the enterprise architecture, resulting in <span class="diff-remove">faster load times</span> and improved user satisfaction. Managed a team of 12 engineers and coordinated with cross-functional stakeholders to deliver the project <span class="diff-remove">on time</span>.
+                </div>
+</div>
+<!-- Suggested Content Card -->
+<div class="bg-surface-container-lowest rounded-[2rem] border-2 border-primary p-6 relative overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<div class="absolute top-0 right-0 bg-tertiary-fixed border-l-2 border-b-2 border-primary px-4 py-1 rounded-bl-xl font-label-bold text-label-bold uppercase text-on-tertiary-fixed">
+                    Suggested
+                </div>
+<h3 class="font-title-md text-title-md mb-4 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">auto_awesome</span>
+                    Krone Optimized
+                </h3>
+<div class="font-body-md text-body-md text-on-surface leading-relaxed p-4 bg-surface rounded-xl border-2 border-primary">
+                    Spearheaded the redesign of the enterprise architecture, resulting in <span class="diff-add">a 45% reduction in latency</span> and improved user satisfaction. Managed a team of 12 engineers and coordinated with cross-functional stakeholders to deliver the project <span class="diff-add">two weeks ahead of schedule, saving $120k in projected resource costs</span>.
+                </div>
+</div>
+<!-- Metadata / Context -->
+<div class="flex items-start gap-4 p-4 rounded-xl border border-outline-variant bg-surface-container">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<h4 class="font-label-bold text-label-bold text-primary mb-1">AI Reasoning</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Replacing vague outcomes with specific, quantifiable metrics strengthens executive positioning based on your recent Q3 performance report.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Action Bottom Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-background border-t-2 border-primary p-4 z-50 flex gap-4 md:justify-center md:pb-8">
+<button class="flex-1 md:flex-none md:w-64 py-4 px-6 rounded-full border-2 border-primary bg-surface-container-lowest text-primary font-label-bold text-label-bold uppercase tracking-wider active:scale-95 transition-transform flex justify-center items-center gap-2 hover:bg-surface-container">
+<span class="material-symbols-outlined">close</span>
+            Keep Original
+        </button>
+<button class="flex-1 md:flex-none md:w-64 py-4 px-6 rounded-full border-2 border-primary bg-primary text-on-primary font-label-bold text-label-bold uppercase tracking-wider active:scale-95 transition-transform flex justify-center items-center gap-2 shadow-[2px_2px_0px_0px_rgba(200,198,197,1)]">
+<span class="material-symbols-outlined">check</span>
+            Accept Update
+        </button>
+</div>
+<!-- BottomNavBar (Hidden on desktop, shown on mobile if no fixed action bar, but suppressed here due to transactional intent as per rules) -->
+<!-- Suppressed navigation shell to prioritize task-focused canvas -->
+</body></html>

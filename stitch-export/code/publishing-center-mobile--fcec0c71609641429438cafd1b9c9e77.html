@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone Publishing Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#eeeeec",
+                    "inverse-surface": "#2f3130",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#0039b3",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#6ffbbe",
+                    "secondary-fixed": "#dce1ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#e4e7ff",
+                    "background": "#f9f9f7",
+                    "on-tertiary-container": "#009668",
+                    "surface-dim": "#dadad8",
+                    "surface-bright": "#f9f9f7",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "outline": "#747878",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "secondary-container": "#0356ff",
+                    "on-tertiary-fixed": "#002113",
+                    "on-secondary-fixed": "#001551",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "primary": "#000000",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e2e3e1",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#1c1b1b",
+                    "surface-container-high": "#e8e8e6",
+                    "on-surface-variant": "#444748",
+                    "on-background": "#1a1c1b",
+                    "outline-variant": "#c4c7c7",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-low": "#f4f4f2",
+                    "secondary": "#0041c9",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-on-surface": "#f1f1ef",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-primary-container": "#858383",
+                    "surface": "#f9f9f7",
+                    "on-surface": "#1a1c1b",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "tertiary-container": "#002113",
+                    "surface-variant": "#e2e3e1",
+                    "tertiary": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "48px",
+                    "unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-bold": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "title-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-xl": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-sm": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg-mobile": [
+                            "Hanken Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-bold": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "title-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background border-b-2 border-primary flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto z-40">
+<button class="text-primary hover:bg-surface-container active:translate-y-0.5 transition-transform duration-100 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-black tracking-tighter text-primary">KRONE</h1>
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary active:translate-y-0.5 transition-transform duration-100">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A hyper-realistic minimalist 3D rendering of an executive user profile avatar. The avatar is a sleek, polished white geometric bust on a stark white background. High-key lighting, sharp black shadows, creating a high-contrast monochrome aesthetic that implies intelligence and organization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_uu59xXdMcbl8JN6442bP7BYas6G_Ij4jeDe6Hnkx3dpii2U2wBK_LT9wxXrzhR37Yr09hQqtu5otogSN_Tck6q4wceXoJ1hW8f_m45Avxg-4MbfFFPW-U7jDJeebECTImTguMPOQlqBgzFoECEUcEMfQ_Oz5HDBLs_3tNCCGXK0g0576yrotyXh6qhsDzFWtG-TLSgOt9_lf3Xb3Q56KS-h9Oij6khG8UeI-rrE7r7TBPWK4bgcr"/>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col px-margin-mobile md:px-margin-desktop py-gutter pb-32 max-w-container-max mx-auto w-full gap-8">
+<!-- Header -->
+<section class="flex flex-col gap-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold">Publishing Center</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Export your professional identity. Select a format below to preview and publish your updated profile to external platforms.</p>
+</section>
+<!-- Export Formats List -->
+<section class="flex flex-col gap-6">
+<!-- Resume Card -->
+<article class="bg-surface-container-lowest border-2 border-primary rounded-xl overflow-hidden flex flex-col md:flex-row shadow-none relative hover:bg-surface transition-colors duration-200">
+<div class="p-6 flex flex-col justify-between flex-grow gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Executive Resume</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PDF • Updated 2 hrs ago</p>
+</div>
+</div>
+<span class="bg-[#e4e7ff] text-[#001551] font-label-bold text-label-bold px-3 py-1 rounded-full border-2 border-primary">Ready</span>
+</div>
+<div class="bg-surface-container rounded-lg p-4 border-2 border-primary relative overflow-hidden group">
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
+<span class="bg-white px-4 py-2 rounded-full border-2 border-primary font-label-bold text-label-bold">Preview</span>
+</div>
+<div class="w-full h-24 bg-surface-container-lowest border border-outline-variant opacity-80 flex flex-col gap-2 p-3">
+<div class="w-1/3 h-2 bg-surface-dim rounded"></div>
+<div class="w-full h-1 bg-surface-dim rounded"></div>
+<div class="w-5/6 h-1 bg-surface-dim rounded"></div>
+<div class="w-full h-1 bg-surface-dim rounded mt-2"></div>
+<div class="w-4/5 h-1 bg-surface-dim rounded"></div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-2">
+<button class="font-label-bold text-label-bold px-6 py-3 rounded-full border-2 border-primary text-primary hover:bg-surface-container transition-colors">Edit Content</button>
+<button class="font-label-bold text-label-bold px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary-container active:translate-y-[1px] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary" data-icon="publish">publish</span>
+                            Publish PDF
+                        </button>
+</div>
+</div>
+</article>
+<!-- Portfolio Site Card -->
+<article class="bg-surface-container-lowest border-2 border-primary rounded-xl overflow-hidden flex flex-col md:flex-row shadow-none relative hover:bg-surface transition-colors duration-200">
+<div class="p-6 flex flex-col justify-between flex-grow gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Portfolio Site</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Web • Requires Sync</p>
+</div>
+</div>
+<span class="bg-surface-variant text-on-surface-variant font-label-bold text-label-bold px-3 py-1 rounded-full border-2 border-primary">Draft</span>
+</div>
+<div class="bg-surface-container rounded-lg p-4 border-2 border-primary relative overflow-hidden group">
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
+<span class="bg-white px-4 py-2 rounded-full border-2 border-primary font-label-bold text-label-bold">Preview</span>
+</div>
+<div class="w-full h-24 flex gap-2">
+<div class="w-1/3 bg-surface-container-lowest border border-outline-variant rounded p-2 flex flex-col gap-2">
+<div class="w-full h-8 bg-surface-dim rounded"></div>
+<div class="w-1/2 h-2 bg-surface-dim rounded"></div>
+</div>
+<div class="w-2/3 bg-surface-container-lowest border border-outline-variant rounded p-2 flex flex-col gap-2">
+<div class="w-full h-full bg-surface-dim rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-tint" data-icon="image">image</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-2">
+<button class="font-label-bold text-label-bold px-6 py-3 rounded-full border-2 border-primary text-primary hover:bg-surface-container transition-colors">Edit Theme</button>
+<button class="font-label-bold text-label-bold px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary-container active:translate-y-[1px] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary" data-icon="cloud_sync">cloud_sync</span>
+                            Sync &amp; Deploy
+                        </button>
+</div>
+</div>
+</article>
+<!-- LinkedIn Bio Card -->
+<article class="bg-surface-container-lowest border-2 border-primary rounded-xl overflow-hidden flex flex-col md:flex-row shadow-none relative hover:bg-surface transition-colors duration-200">
+<div class="p-6 flex flex-col justify-between flex-grow gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-[#0041c9] border-2 border-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="work">work</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">LinkedIn Bio</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">API Integration</p>
+</div>
+</div>
+<span class="bg-[#e4e7ff] text-[#001551] font-label-bold text-label-bold px-3 py-1 rounded-full border-2 border-primary">Connected</span>
+</div>
+<div class="bg-surface-container rounded-lg p-4 border-2 border-primary relative overflow-hidden group">
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
+<span class="bg-white px-4 py-2 rounded-full border-2 border-primary font-label-bold text-label-bold">Preview</span>
+</div>
+<div class="w-full h-24 bg-surface-container-lowest border border-outline-variant rounded flex gap-3 p-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim shrink-0"></div>
+<div class="flex flex-col gap-2 w-full">
+<div class="w-1/2 h-3 bg-surface-dim rounded"></div>
+<div class="w-3/4 h-2 bg-surface-dim rounded"></div>
+<div class="w-full h-1 bg-surface-dim rounded mt-2"></div>
+<div class="w-full h-1 bg-surface-dim rounded"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-2">
+<button class="font-label-bold text-label-bold px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary-container active:translate-y-[1px] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary" data-icon="update">update</span>
+                            Update Profile
+                        </button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-background border-t-2 border-primary md:hidden rounded-t-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-label-bold text-label-bold">Evidence</span>
+</button>
+<!-- Active Tab: Publish matches Publishing Center intent -->
+<button class="flex flex-col items-center justify-center bg-secondary text-on-secondary rounded-lg px-4 py-2 border-2 border-primary active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined" data-icon="send_and_archive" data-weight="fill">send_and_archive</span>
+<span class="font-label-bold text-label-bold">Publish</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined" data-icon="difference">difference</span>
+<span class="font-label-bold text-label-bold">Updates</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-label-bold text-label-bold">Graph</span>
+</button>
+</nav>
+</body></html>

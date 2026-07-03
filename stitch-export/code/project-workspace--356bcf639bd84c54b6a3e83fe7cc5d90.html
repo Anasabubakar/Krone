@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Project Workspace</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Hanken Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Design System) -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#1c1b1b",
+                    "primary": "#000000",
+                    "on-surface": "#1a1c1b",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-tertiary-fixed": "#002113",
+                    "on-tertiary-container": "#009668",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#858383",
+                    "on-secondary-fixed": "#001551",
+                    "surface": "#f9f9f7",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-surface": "#2f3130",
+                    "surface-dim": "#dadad8",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e2e3e1",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-secondary-container": "#e4e7ff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f1f1ef",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "surface-tint": "#5f5e5e",
+                    "on-surface-variant": "#444748",
+                    "on-background": "#1a1c1b",
+                    "inverse-primary": "#c8c6c5",
+                    "background": "#f9f9f7",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "secondary": "#0041c9",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#1c1b1b",
+                    "outline": "#747878",
+                    "tertiary-container": "#002113",
+                    "tertiary": "#000000",
+                    "secondary-container": "#0356ff",
+                    "surface-container": "#eeeeec",
+                    "outline-variant": "#c4c7c7",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container-highest": "#e2e3e1",
+                    "surface-bright": "#f9f9f7",
+                    "surface-container-low": "#f4f4f2",
+                    "surface-container-high": "#e8e8e6",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#0039b3",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "48px",
+                    "unit": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        /* Material Symbols Setup */
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="antialiased min-h-screen font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+<!-- 
+      NAV SUPPRESSION LOGIC APPLIED: 
+      As per the "Automatic Suppression" rule, this is a "Project Workspace" (a sub-page deep dive).
+      It features a "Back to Timeline" action implying a temporary departure from the main flow.
+      Therefore, the global SideNavBar and TopNavBar are intentionally suppressed to prioritize the 
+      content canvas and focused journey.
+    -->
+<!-- Main Workspace Canvas -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col gap-12">
+<!-- Header Section -->
+<header class="flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<a class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-primary bg-surface-container-lowest text-primary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<span class="font-label-bold text-label-bold uppercase text-on-surface-variant tracking-widest">Back to Timeline</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-xl text-headline-xl text-primary md:hidden">Project<br/>Alpha</h1>
+<h1 class="font-headline-xl text-headline-xl text-primary hidden md:block">Project Alpha</h1>
+<p class="font-title-md text-title-md text-on-surface-variant max-w-2xl">Enterprise Resource Restructuring</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-6 py-3 rounded-full border-2 border-primary bg-tertiary-fixed text-on-tertiary-fixed">
+<span class="material-symbols-outlined fill-icon text-[18px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-bold text-label-bold uppercase">Active Initiative</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- What this project is (Summary) -->
+<section class="col-span-1 md:col-span-8 bg-surface-container-lowest border-2 border-primary rounded-xl p-8 md:p-12 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b-2 border-primary pb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="data_exploration">data_exploration</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">What this project is</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                    Project Alpha is a comprehensive overhaul of our internal resource allocation protocols. Designed to streamline communication between the engineering and design departments, this initiative removes redundant reporting structures and introduces a centralized, automated tracking system. The goal is a 30% reduction in overhead latency by Q3.
+                </p>
+<div class="mt-auto pt-6 flex flex-wrap gap-4">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full border-2 border-primary bg-surface-container-high">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wide">Started: Jan 12</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 rounded-full border-2 border-primary bg-surface-container-high">
+<span class="material-symbols-outlined text-[16px]" data-icon="flag">flag</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wide">Target: Sep 30</span>
+</div>
+</div>
+</section>
+<!-- Skills & Competencies -->
+<section class="col-span-1 md:col-span-4 bg-surface-container-lowest border-2 border-primary rounded-xl p-8 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b-2 border-primary pb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="psychology">psychology</span>
+<h2 class="font-title-md text-title-md text-primary">Key Skills</h2>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="px-5 py-2 rounded-full border-2 border-primary text-primary font-label-bold text-label-bold bg-surface-bright">Systems Architecture</span>
+<span class="px-5 py-2 rounded-full border-2 border-primary text-primary font-label-bold text-label-bold bg-surface-bright">Data Modeling</span>
+<span class="px-5 py-2 rounded-full border-2 border-primary text-primary font-label-bold text-label-bold bg-surface-bright">Cross-functional Comms</span>
+<span class="px-5 py-2 rounded-full border-2 border-primary text-primary font-label-bold text-label-bold bg-surface-bright">Agile Leadership</span>
+<span class="px-5 py-2 rounded-full border-2 border-primary text-primary font-label-bold text-label-bold bg-surface-bright">Risk Mitigation</span>
+</div>
+</section>
+<!-- Your Impact (Milestones) -->
+<section class="col-span-1 md:col-span-7 bg-surface-container-lowest border-2 border-primary rounded-xl p-8 md:p-12 flex flex-col gap-8">
+<div class="flex items-center gap-3 border-b-2 border-primary pb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="social_leaderboard">social_leaderboard</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Your impact</h2>
+</div>
+<div class="relative pl-6 border-l-2 border-primary flex flex-col gap-10">
+<!-- Milestone 1 -->
+<div class="relative">
+<div class="absolute -left-[35px] top-0 w-4 h-4 rounded-full border-2 border-primary bg-primary"></div>
+<div class="flex flex-col gap-2">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wide">Phase 1 Complete</span>
+<h3 class="font-title-md text-title-md text-primary">Audit &amp; Restructure Proposal</h3>
+<p class="font-body-md text-body-md text-on-surface">Delivered a 40-page architectural audit highlighting critical bottlenecks in the current Q2 workflow.</p>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="relative">
+<div class="absolute -left-[35px] top-0 w-4 h-4 rounded-full border-2 border-primary bg-primary"></div>
+<div class="flex flex-col gap-2">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wide">Stakeholder Alignment</span>
+<h3 class="font-title-md text-title-md text-primary">Executive Buy-in Secured</h3>
+<p class="font-body-md text-body-md text-on-surface">Presented findings to the C-suite, securing $1.2M in funding for the automated tooling transition.</p>
+</div>
+</div>
+<!-- Milestone 3 (Current) -->
+<div class="relative">
+<div class="absolute -left-[35px] top-0 w-4 h-4 rounded-full border-2 border-primary bg-surface-container-lowest"></div>
+<div class="flex flex-col gap-2">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wide">In Progress</span>
+<h3 class="font-title-md text-title-md text-primary opacity-60">Tooling Implementation</h3>
+<p class="font-body-md text-body-md text-on-surface opacity-60">Overseeing the deployment of the new central nervous system for inter-departmental routing.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Evidence (Docs & Commits) -->
+<section class="col-span-1 md:col-span-5 flex flex-col gap-gutter">
+<!-- Documents Box -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-8 flex flex-col gap-6 flex-1">
+<div class="flex items-center justify-between border-b-2 border-primary pb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="description">description</span>
+<h2 class="font-title-md text-title-md text-primary">Evidence</h2>
+</div>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-surface-container-high rounded-full border-2 border-primary">Docs</span>
+</div>
+<div class="flex flex-col gap-4">
+<a class="group flex items-center justify-between p-4 rounded-lg border-2 border-transparent hover:border-primary bg-surface-bright transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="article">article</span>
+<span class="font-body-md text-body-md font-medium text-primary">Alpha_Architecture_v2.pdf</span>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-lg border-2 border-transparent hover:border-primary bg-surface-bright transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="table">table</span>
+<span class="font-body-md text-body-md font-medium text-primary">Q2_Resource_Allocation.csv</span>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Commits/Technical Box -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-8 flex flex-col gap-6 flex-1">
+<div class="flex items-center justify-between border-b-2 border-primary pb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="terminal">terminal</span>
+<h2 class="font-title-md text-title-md text-primary">Technical</h2>
+</div>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-surface-container-high rounded-full border-2 border-primary">Commits</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1 p-4 rounded-lg border-2 border-primary bg-surface font-mono text-sm">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span>commit <span class="text-primary font-bold">a7f9b2c</span></span>
+<span>2 days ago</span>
+</div>
+<p class="text-primary">feat: implement automated routing layer</p>
+</div>
+<div class="flex flex-col gap-1 p-4 rounded-lg border-2 border-primary bg-surface font-mono text-sm">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span>commit <span class="text-primary font-bold">c4d1e8a</span></span>
+<span>5 days ago</span>
+</div>
+<p class="text-primary">fix: resolve dependency conflict in legacy auth</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

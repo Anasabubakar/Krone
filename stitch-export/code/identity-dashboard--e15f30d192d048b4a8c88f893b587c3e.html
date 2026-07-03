@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Identity Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#e4e7ff",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1c1b",
+                        "on-tertiary-fixed": "#002113",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "primary-fixed": "#e5e2e1",
+                        "outline": "#747878",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-container": "#0356ff",
+                        "surface-container": "#eeeeec",
+                        "on-secondary-fixed": "#001551",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "tertiary-container": "#002113",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container-high": "#e8e8e6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-primary-container": "#858383",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e3e1",
+                        "secondary": "#0041c9",
+                        "surface-tint": "#5f5e5e",
+                        "on-surface-variant": "#444748",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-on-surface": "#f1f1ef",
+                        "surface-bright": "#f9f9f7",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1a1c1b",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000000",
+                        "surface-container-low": "#f4f4f2",
+                        "surface": "#f9f9f7",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e3e1",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "background": "#f9f9f7",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-dim": "#dadad8",
+                        "on-tertiary-container": "#009668",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474646"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #F7F7F5; }
+        .border-noir { border: 2px solid #111111; }
+        .card-noir { background-color: #ffffff; border: 2px solid #111111; border-radius: 2rem; }
+        .pill-noir { background-color: #F0F0EE; border-radius: 9999px; padding: 0.5rem 1rem; }
+        .btn-primary { background-color: #111111; color: #ffffff; border-radius: 9999px; padding: 0.75rem 1.5rem; font-weight: 700; }
+        .btn-secondary { border: 2px solid #111111; border-radius: 9999px; padding: 0.75rem 1.5rem; font-weight: 700; background-color: transparent; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-8 h-screen w-64 border-r-2 border-primary bg-background flex-shrink-0 z-20">
+<div class="px-6 mb-8 flex items-center gap-3">
+<span class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary">Krone</span>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-2">
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold">Conversation</span>
+</a>
+<a class="bg-primary text-on-primary rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">fingerprint</span>
+<span class="font-label-bold text-label-bold">Identity</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-bold text-label-bold">Timeline</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-bold text-label-bold">Memory</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full btn-primary flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Initiative
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background">
+<!-- TopNavBar (Mobile only for Nav, Desktop for actions) -->
+<header class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full h-20 border-b-2 border-primary bg-surface z-10 flex-shrink-0">
+<div class="md:hidden flex items-center gap-3">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">Krone</span>
+</div>
+<div class="hidden md:flex flex-1"></div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="pill-noir pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-secondary w-64 border-2 border-transparent focus:border-primary" placeholder="Search Identity" type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors focus-within:ring-2 focus-within:ring-secondary rounded-full p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-noir overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young man, Alex Mercer, in a minimalist studio setting. High contrast, sharp focus, monochromatic tone with a hint of warm studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmysB7L2B7GZmPLGW3lZO2epFnQ2cTxpavxEdATOTtO0deX-x_7Nzv1UrO7HPt0ati12Yu10DghUc5QvBNnSagMG0amUyewLvD7uhanHDn1yis-JIBdC6zMT-dnQSo8PYeORzXInpfGPYMqh1QTADVQFQEsEX-hJKRCmK0HoOT6Z1jFTMgrNb2PCxcbKQqBHeucmV3lLsbiXLP3D0v72HS6eupdEhhg6JJOqRgVD1GYf41vw-HaiGp"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop">
+<div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Profile Header Card (Spans full width) -->
+<div class="col-span-1 md:col-span-12 card-noir p-8 md:p-12 flex flex-col md:flex-row items-center md:items-start gap-8">
+<div class="w-32 h-32 md:w-48 md:h-48 rounded-[3rem] border-noir overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized, high-contrast portrait of Alex Mercer. The image is rendered in a neo-brutalist style, mostly black and white with sharp, geometric shadows. Professional yet modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQsXiFsDHB9AMmO_M2BGBWFCkMApYDBUmEkq5hJRjcfDFtN8ayyLxboAKwMdUYC-xj7RyI-WixXi8DIBISVxZN51MbNGmxhe5YZQXObrJ8bsPM1dOI4eO2hSA5cFxHVGLU8tGErHIB5rADMUQfnt-sHMHC5QsdfG5Ca4vRAv7zhI0tgIciOOOd84fXJHvT1YLeak9tcEFVkW0al4vUIEIByM6JRnencmms5mW8RyuK1w_x0Jn71D-D"/>
+</div>
+<div class="flex-1 flex flex-col justify-center text-center md:text-left h-full">
+<div class="inline-flex items-center gap-2 mb-2 justify-center md:justify-start">
+<span class="w-3 h-3 bg-tertiary-fixed-dim rounded-full"></span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">ACTIVE DEPLOYMENT</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">Alex Mercer</h1>
+<h2 class="font-title-md text-title-md text-on-surface-variant mb-6">Principal AI Systems Architect</h2>
+<p class="font-body-lg text-body-lg max-w-2xl text-on-surface">
+                            Specializing in high-velocity data pipelines and autonomous decision architectures. Designing systems that favor clarity, precision, and permanence.
+                        </p>
+</div>
+<div class="flex gap-4 mt-4 md:mt-0">
+<button class="btn-primary">Connect</button>
+<button class="btn-secondary">Download Arc</button>
+</div>
+</div>
+<!-- Left Column -->
+<div class="col-span-1 md:col-span-7 flex flex-col gap-6">
+<!-- Professional Arc -->
+<div class="card-noir p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-headline-lg text-primary">Professional Arc</h3>
+<span class="material-symbols-outlined text-outline">timeline</span>
+</div>
+<div class="flex flex-col gap-6 relative">
+<!-- Timeline line -->
+<div class="absolute left-4 top-2 bottom-2 w-0.5 bg-outline-variant z-0"></div>
+<!-- Item 1 -->
+<div class="flex gap-6 relative z-10">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface flex items-center justify-center flex-shrink-0 mt-1">
+<div class="w-3 h-3 bg-primary rounded-full"></div>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Lead Systems Architect</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Nexus Corp • 2022 - Present</p>
+<p class="font-body-md text-body-md text-on-surface">Spearheaded the redesign of core logic engines, reducing latency by 40% across distributed nodes.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-6 relative z-10">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant bg-surface flex items-center justify-center flex-shrink-0 mt-1"></div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Senior Data Engineer</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Vanguard Analytics • 2019 - 2022</p>
+<p class="font-body-md text-body-md text-on-surface">Architected scalable ingestion pipelines for real-time market sentiment analysis.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-6 relative z-10">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant bg-surface flex items-center justify-center flex-shrink-0 mt-1"></div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Algorithm Developer</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Quantum Logic • 2017 - 2019</p>
+<p class="font-body-md text-body-md text-on-surface">Developed predictive models for supply chain optimization using early-stage deep learning frameworks.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Key Deployments -->
+<div class="card-noir p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-headline-lg text-primary">Key Deployments</h3>
+<button class="text-primary font-label-bold text-label-bold flex items-center gap-1 hover:underline">
+                                View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Project 1 -->
+<div class="border-2 border-outline-variant rounded-2xl p-6 hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center border-noir">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded-full">v2.4 Live</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary mb-2 group-hover:text-secondary transition-colors">Project Aethelgard</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">Distributed consensus mechanism for high-frequency trading platforms.</p>
+</div>
+<!-- Project 2 -->
+<div class="border-2 border-outline-variant rounded-2xl p-6 hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center border-noir">
+<span class="material-symbols-outlined text-primary">database</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high text-on-surface rounded-full">Archived</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary mb-2 group-hover:text-secondary transition-colors">Obsidian Vault</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">Encrypted cold storage solution utilizing fragmented sharding.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="col-span-1 md:col-span-5 flex flex-col gap-6">
+<!-- Impact Velocity Chart -->
+<div class="card-noir p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-headline-lg text-primary">Impact Velocity</h3>
+<span class="material-symbols-outlined text-outline">bar_chart</span>
+</div>
+<div class="h-48 flex items-end gap-3 pt-4 border-b-2 border-outline-variant pb-2 relative">
+<!-- Abstract Chart Bars -->
+<div class="w-1/6 bg-surface-container-highest rounded-t-lg h-[30%] border-x-2 border-t-2 border-outline-variant"></div>
+<div class="w-1/6 bg-surface-container-highest rounded-t-lg h-[45%] border-x-2 border-t-2 border-outline-variant"></div>
+<div class="w-1/6 bg-surface-container-highest rounded-t-lg h-[60%] border-x-2 border-t-2 border-outline-variant"></div>
+<div class="w-1/6 bg-surface-container-highest rounded-t-lg h-[50%] border-x-2 border-t-2 border-outline-variant"></div>
+<div class="w-1/6 bg-secondary-fixed rounded-t-lg h-[85%] border-x-2 border-t-2 border-primary relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 font-label-bold text-label-bold bg-primary text-on-primary px-2 py-1 rounded shadow-sm">+85%</div>
+</div>
+<div class="w-1/6 bg-primary rounded-t-lg h-[100%] border-x-2 border-t-2 border-primary"></div>
+</div>
+<div class="flex justify-between mt-2 px-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>Q1</span>
+<span>Q2</span>
+<span>Q3</span>
+<span>Q4</span>
+<span>Q1</span>
+<span class="text-primary font-bold">Now</span>
+</div>
+</div>
+<!-- Technical Arsenal -->
+<div class="card-noir p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-lg text-headline-lg text-primary">Technical Arsenal</h3>
+<span class="material-symbols-outlined text-outline">build</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-bold text-label-bold px-4 py-2 bg-primary text-on-primary rounded-full border-noir">Python</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-surface text-on-surface rounded-full border-noir">Rust</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-surface text-on-surface rounded-full border-noir">TensorFlow</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-surface text-on-surface rounded-full border-noir">Kubernetes</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-surface text-on-surface rounded-full border-noir">PostgreSQL</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-secondary-fixed text-on-secondary-fixed rounded-full border-noir">System Architecture</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-surface text-on-surface rounded-full border-noir">AWS</span>
+<span class="font-label-bold text-label-bold px-4 py-2 bg-surface text-on-surface rounded-full border-noir">GraphQL</span>
+</div>
+</div>
+<!-- Abstract Graphic / Spacer -->
+<div class="flex-1 min-h-[150px] rounded-3xl border-noir bg-surface-container-lowest overflow-hidden relative">
+<div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, #111 0, #111 1px, transparent 0, transparent 50%); background-size: 10px 10px;"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-xl text-headline-xl text-outline-variant font-black tracking-widest opacity-20">KRONE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-12 py-6 border-t-2 border-primary flex justify-between items-center px-4 w-full z-10 text-on-surface-variant font-label-sm text-label-sm">
+<span>© 2024 Krone Intelligence System</span>
+<div class="flex gap-4">
+<a class="hover:text-primary underline" href="#">Privacy</a>
+<a class="hover:text-primary underline" href="#">Security</a>
+<a class="hover:text-primary underline" href="#">Terminal</a>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

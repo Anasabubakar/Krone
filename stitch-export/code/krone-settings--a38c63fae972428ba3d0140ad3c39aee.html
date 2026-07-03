@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#5f5e5e",
+                      "surface-container-low": "#f4f4f2",
+                      "secondary": "#0041c9",
+                      "error": "#ba1a1a",
+                      "on-background": "#1a1c1b",
+                      "outline-variant": "#c4c7c7",
+                      "on-surface-variant": "#444748",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#1c1b1b",
+                      "surface-container-high": "#e8e8e6",
+                      "tertiary-container": "#002113",
+                      "surface-variant": "#e2e3e1",
+                      "tertiary": "#000000",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "surface": "#f9f9f7",
+                      "on-surface": "#1a1c1b",
+                      "primary-fixed": "#e5e2e1",
+                      "inverse-on-surface": "#f1f1ef",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-primary-container": "#858383",
+                      "background": "#f9f9f7",
+                      "on-tertiary-container": "#009668",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#e4e7ff",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#0039b3",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#6ffbbe",
+                      "secondary-fixed": "#dce1ff",
+                      "surface-container": "#eeeeec",
+                      "inverse-surface": "#2f3130",
+                      "surface-container-highest": "#e2e3e1",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#c8c6c5",
+                      "primary": "#000000",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "outline": "#747878",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "secondary-container": "#0356ff",
+                      "on-tertiary-fixed": "#002113",
+                      "on-secondary-fixed": "#001551",
+                      "surface-dim": "#dadad8",
+                      "surface-bright": "#f9f9f7",
+                      "secondary-fixed-dim": "#b6c4ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "margin-desktop": "48px",
+                      "unit": "8px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-bold": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-xl": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom styles for specific component interactions not easily handled purely by utility classes */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: theme('colors.surface');
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: theme('colors.outline-variant');
+            border-radius: 9999px;
+            border: 2px solid theme('colors.surface');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen overflow-hidden flex flex-col md:flex-row antialiased">
+<!-- Desktop Side Navigation -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary bg-background py-8 z-20 flex-shrink-0">
+<div class="px-6 mb-12 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-surface-container flex items-center justify-center font-headline-lg text-headline-lg font-black tracking-tighter text-primary">K</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary leading-none">Krone</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">AI Chief of Staff</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1">
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold">Conversation</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">fingerprint</span>
+<span class="font-label-bold text-label-bold">Identity</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-bold text-label-bold">Timeline</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-bold text-label-bold">Memory</span>
+</a>
+<!-- Active State -->
+<a class="bg-primary text-on-primary rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-bold text-label-bold rounded-full py-3 border-2 border-primary hover:bg-surface-container-highest hover:text-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Initiative
+            </button>
+</div>
+</nav>
+<!-- Main Content Area Wrapper -->
+<div class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Navigation -->
+<header class="w-full h-20 border-b-2 border-primary bg-surface flex justify-between items-center px-margin-mobile md:px-margin-desktop z-10 flex-shrink-0">
+<!-- Mobile Brand -->
+<div class="md:hidden flex items-center gap-2">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">Krone</span>
+</div>
+<!-- Desktop Links -->
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="text-on-surface-variant font-title-md text-title-md hover:text-primary transition-colors h-full flex items-center border-b-2 border-transparent hover:border-outline-variant" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-title-md text-title-md hover:text-primary transition-colors h-full flex items-center border-b-2 border-transparent hover:border-outline-variant" href="#">Directives</a>
+<a class="text-on-surface-variant font-title-md text-title-md hover:text-primary transition-colors h-full flex items-center border-b-2 border-transparent hover:border-outline-variant" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center text-primary hover:bg-surface-container transition-colors focus-within:ring-2 focus-within:ring-secondary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center text-primary hover:bg-surface-container transition-colors focus-within:ring-2 focus-within:ring-secondary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist, high-contrast monochrome profile portrait of a professional, sharp focus, clean background, harsh lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSFu9VYqriYcRym9YhF3hmx3KR0keBifU7TSuUgiY07r2jFvzziLYR0Dcs5nD28befQO22MfuPvBM-keGrFR6_lIedX627DeuNfEawbTEs6jXxoRN6pthSLVQLozbS8ecjvpMx9fTwnzm_BU0PWGFPAgWlCNGXMgj1vQolxN_bPjdad7JZhYXmojSHh1b0XbQnDOEBAMhYPYIzZ9i0cs8mz8sxhDJ_QNaPR4hgLlKGrhTGftAjZd5k"/>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<main class="flex-1 overflow-y-auto custom-scrollbar bg-background pb-24 md:pb-16 relative">
+<div class="max-w-container-max mx-auto p-margin-mobile md:p-gutter flex flex-col gap-8">
+<!-- Page Header -->
+<div class="mb-4">
+<h2 class="font-headline-xl text-headline-xl text-primary font-black tracking-tighter">System Configuration</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Manage your Krone intelligence parameters and operational security.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- User Profile Section (Prominent, Top Full Width or Large Col) -->
+<section class="lg:col-span-12 bg-surface-container-lowest border-2 border-primary rounded-[3rem] p-8 md:p-12">
+<div class="flex flex-col md:flex-row items-start md:items-center gap-8">
+<div class="relative group cursor-pointer">
+<div class="w-32 h-32 rounded-full border-2 border-primary overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover grayscale transition-transform group-hover:scale-105" data-alt="A highly detailed close-up of a minimalist, modern avatar graphic in black and white, sleek lines, professional demeanor, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-PcPv08A9gD0Blr5GfHzOoqOY8ku_xLl6kehIS96eBkJbTyU-60oUvS1kBnXvAz5XUiO4V3OdglJKiMdBjVoydAkCwQHRyeFJduV6gCKywmV5NI9lcbYBgw1inHuP4QOMsXhWmaJ8HKzfgmm-Ecspo45Xf7R4YJ75ppWq1PynPbsT0DAd5YK3QPokRbaBLpbiClYtR_QPD62yZ4AGfpqpw6kCXF0uPylOp62NSV2HCTgwDxc0itRs"/>
+</div>
+<div class="absolute inset-0 bg-primary/20 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+<span class="material-symbols-outlined text-surface-container-lowest" style="font-variation-settings: 'FILL' 1;">edit</span>
+</div>
+</div>
+<div class="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-primary">Primary Designate</label>
+<input class="w-full bg-surface-container-low border-2 border-primary rounded-full px-6 py-3 font-body-md text-body-md text-primary focus:outline-none focus:ring-0 focus:bg-surface-container-highest transition-colors" type="text" value="Administrator"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-primary">Contact Vector</label>
+<input class="w-full bg-surface-container-low border-2 border-primary rounded-full px-6 py-3 font-body-md text-body-md text-primary focus:outline-none focus:ring-0 focus:bg-surface-container-highest transition-colors" type="email" value="admin@krone.sys"/>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Preferences (Left Col) -->
+<section class="lg:col-span-7 bg-surface-container-lowest border-2 border-primary rounded-xl p-8 flex flex-col gap-8">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-primary font-bold flex items-center gap-3 border-b-2 border-primary pb-4 mb-6">
+<span class="material-symbols-outlined">psychology</span>
+                                Cognitive Parameters
+                            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Adjust the operational personality and processing depth of your intelligence unit.</p>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Preference Item -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 border-2 border-primary rounded-xl bg-surface-container-low">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Output Tone</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Default communication style for drafts and responses.</p>
+</div>
+<select class="appearance-none bg-surface-container-lowest border-2 border-primary rounded-full px-6 py-2 font-label-bold text-label-bold text-primary focus:outline-none cursor-pointer pr-10 relative">
+<option>Analytical (Default)</option>
+<option>Empathetic</option>
+<option>Direct</option>
+</select>
+</div>
+<!-- Preference Item -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 border-2 border-primary rounded-xl bg-surface-container-low">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Reasoning Depth</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Balance between speed and exhaustiveness.</p>
+</div>
+<div class="flex border-2 border-primary rounded-full overflow-hidden">
+<button class="px-4 py-2 font-label-bold text-label-bold bg-surface-container-lowest text-primary hover:bg-surface-container transition-colors border-r-2 border-primary">Fast</button>
+<button class="px-4 py-2 font-label-bold text-label-bold bg-primary text-on-primary">Balanced</button>
+<button class="px-4 py-2 font-label-bold text-label-bold bg-surface-container-lowest text-primary hover:bg-surface-container transition-colors border-l-2 border-primary">Deep</button>
+</div>
+</div>
+<!-- Preference Item -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 border-2 border-primary rounded-xl bg-surface-container-low">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Execution Autonomy</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Allow automatic action taking on routine tasks.</p>
+</div>
+<!-- Custom Toggle -->
+<div class="relative inline-block w-14 h-8 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-8 h-8 rounded-full bg-surface-container-lowest border-4 border-primary appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="autonomy-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-8 rounded-full bg-primary cursor-pointer border-2 border-primary" for="autonomy-toggle"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Security & Integrity (Right Col) -->
+<section class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Security Module -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-8 flex-1">
+<h3 class="font-headline-lg text-headline-lg text-primary font-bold flex items-center gap-3 border-b-2 border-primary pb-4 mb-6">
+<span class="material-symbols-outlined">lock</span>
+                                Access Control
+                            </h3>
+<div class="flex flex-col gap-4">
+<h4 class="font-title-md text-title-md text-primary">API Key</h4>
+<div class="flex items-center justify-between p-4 border-2 border-primary rounded-full bg-surface-container-low">
+<code class="font-mono text-primary font-bold tracking-widest">kr_live_••••••••</code>
+<button class="text-secondary hover:text-primary transition-colors flex items-center">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<button class="w-full mt-2 border-2 border-primary rounded-full py-2 font-label-bold text-label-bold text-primary hover:bg-surface-container transition-colors">
+                                    Regenerate Key
+                                </button>
+</div>
+</div>
+<!-- Publishing Rules Module -->
+<div class="bg-primary text-on-primary border-2 border-primary rounded-xl p-8 flex-1 relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -right-8 -bottom-8 w-48 h-48 border-4 border-on-primary rounded-full opacity-10 pointer-events-none"></div>
+<h3 class="font-headline-lg text-headline-lg text-on-primary font-bold flex items-center gap-3 border-b-2 border-on-primary/30 pb-4 mb-6 relative z-10">
+<span class="material-symbols-outlined">rule</span>
+                                Publishing Logic
+                            </h3>
+<div class="flex flex-col gap-4 relative z-10">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-6 h-6 border-2 border-on-primary rounded bg-transparent flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-transparent group-hover:text-on-primary/50 transition-colors">check</span>
+</div>
+<span class="font-body-md text-body-md">Require manual review for external emails</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-6 h-6 border-2 border-on-primary rounded bg-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-body-md text-body-md">Auto-tag sensitive internal documents</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-6 h-6 border-2 border-on-primary rounded bg-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-body-md text-body-md">Log all autonomous decisions to Timeline</span>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Desktop Footer (Adhering to JSON separation logic) -->
+<footer class="hidden md:flex fixed bottom-0 left-64 right-0 h-12 border-t-2 border-primary bg-surface-container-lowest justify-between items-center px-margin-desktop z-10">
+<span class="font-label-sm text-label-sm text-primary opacity-80 hover:opacity-100 transition-opacity">© 2024 Krone Intelligence System</span>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-outline hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary transition-colors" href="#">Security</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary transition-colors" href="#">Terminal</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Mobile Bottom Navigation (Synthesized to follow responsive pivot rule) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-20 bg-surface-container-lowest border-t-2 border-primary flex justify-around items-center px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+<button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center border-2 border-primary -translate-y-4 shadow-lg shadow-black/20">
+<span class="material-symbols-outlined">add</span>
+</button>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm">Timeline</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary p-2" href="#">
+<div class="bg-primary/10 rounded-full p-1 px-3 flex flex-col items-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm font-bold">Settings</span>
+</div>
+</a>
+</nav>
+<script>
+        // Simple script to handle custom checkbox toggle visual logic if needed, 
+        // though CSS covers the basic state.
+        document.querySelectorAll('label.group').forEach(label => {
+            label.addEventListener('click', function(e) {
+                const box = this.querySelector('div');
+                const icon = box.querySelector('span');
+                if (box.classList.contains('bg-on-primary')) {
+                    box.classList.remove('bg-on-primary');
+                    box.classList.add('bg-transparent');
+                    icon.classList.remove('text-primary');
+                    icon.classList.add('text-transparent');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                } else {
+                    box.classList.add('bg-on-primary');
+                    box.classList.remove('bg-transparent');
+                    icon.classList.add('text-primary');
+                    icon.classList.remove('text-transparent');
+                    icon.style.fontVariationSettings = "'FILL' 1";
+                }
+            });
+        });
+    </script>
+</body></html>

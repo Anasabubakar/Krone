@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Profile Optimization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e3e1",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "inverse-primary": "#c8c6c5",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#0356ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "surface-dim": "#dadad8",
+                        "surface-bright": "#f9f9f7",
+                        "on-tertiary-container": "#009668",
+                        "background": "#f9f9f7",
+                        "on-secondary-container": "#e4e7ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e2e3e1",
+                        "tertiary-container": "#002113",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1a1c1b",
+                        "surface": "#f9f9f7",
+                        "on-primary-container": "#858383",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1ef",
+                        "error": "#ba1a1a",
+                        "secondary": "#0041c9",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f4f2",
+                        "outline-variant": "#c4c7c7",
+                        "on-background": "#1a1c1b",
+                        "on-surface-variant": "#444748",
+                        "surface-container-high": "#e8e8e6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        .updating-glow {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { background-color: transparent; border-color: #000000; }
+            50% { background-color: #f0f0ee; border-color: #0356ff; }
+        }
+
+        .toast-enter {
+            animation: slide-up 0.5s ease-out forwards;
+        }
+
+        @keyframes slide-up {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary bg-background py-8 fixed left-0 top-0 z-20">
+<div class="px-margin-desktop mb-12 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-headline-lg font-black tracking-tighter">K</div>
+<div>
+<div class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary">Krone</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">AI Chief of Staff</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold">Conversation</span>
+</a>
+<a class="bg-primary text-on-primary rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined icon-fill">fingerprint</span>
+<span class="font-label-bold text-label-bold">Identity</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-bold text-label-bold">Timeline</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-bold text-label-bold">Memory</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 mx-2 flex items-center gap-3 transition-colors hover:bg-surface-container-high rounded-full scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-bold text-label-bold rounded-full py-3 flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined">add</span>
+                New Initiative
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen pb-20 md:pb-0">
+<!-- Top Nav (Mobile only for this contextual flow, but showing structure) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile w-full h-20 border-b-2 border-primary bg-surface z-10 sticky top-0">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">Krone</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<div class="mb-gutter flex justify-between items-end">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">Profile Optimization</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Reviewing changes to your identity blueprint.</p>
+</div>
+<button class="hidden md:flex border-2 border-primary rounded-full px-6 py-2 font-label-bold text-label-bold text-primary hover:bg-surface-container-high transition-colors items-center gap-2">
+<span class="material-symbols-outlined">undo</span> Undo Last
+                </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Diff Viewer (Left Column) -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-6 relative overflow-hidden">
+<div class="flex justify-between items-center mb-6 pb-4 border-b border-outline-variant">
+<h2 class="font-title-md text-title-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">difference</span> Suggested Updates
+                            </h2>
+<span class="bg-surface-container text-primary font-label-sm text-label-sm px-3 py-1 rounded-full border border-primary">3 Changes</span>
+</div>
+<div class="space-y-6 opacity-50 transition-opacity duration-500" id="diff-list">
+<!-- Diff Item 1 -->
+<div class="relative pl-4 border-l-2 border-secondary">
+<div class="font-label-bold text-label-bold text-on-surface-variant mb-1">Communication Style</div>
+<div class="flex flex-col gap-2 font-body-md text-body-md">
+<div class="line-through text-error decoration-error opacity-70">Prefers detailed, analytical reports.</div>
+<div class="text-tertiary-fixed-dim font-medium bg-tertiary-fixed-dim/10 px-2 py-1 rounded">Prefers executive summaries with actionable bullet points.</div>
+</div>
+</div>
+<!-- Diff Item 2 -->
+<div class="relative pl-4 border-l-2 border-secondary">
+<div class="font-label-bold text-label-bold text-on-surface-variant mb-1">Key Objectives (Q3)</div>
+<div class="flex flex-col gap-2 font-body-md text-body-md">
+<div class="text-tertiary-fixed-dim font-medium bg-tertiary-fixed-dim/10 px-2 py-1 rounded">+ Prioritize 'Project Alpha' launch by September.</div>
+</div>
+</div>
+</div>
+<!-- Action Overlay (Simulating post-click state) -->
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center z-10">
+<div class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-bold text-label-bold flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined icon-fill text-tertiary-fixed">check_circle</span>
+                                Changes Approved
+                            </div>
+</div>
+</div>
+</div>
+<!-- Current Profile (Right Column) -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-6 updating-glow h-full">
+<div class="flex justify-between items-center mb-6 pb-4 border-b border-outline-variant">
+<h2 class="font-title-md text-title-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">person</span> Current Blueprint
+                            </h2>
+<span class="material-symbols-outlined text-secondary animate-spin">sync</span>
+</div>
+<div class="space-y-6">
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant mb-2 uppercase tracking-wider">Core Directives</h3>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 font-body-md text-body-md">
+<ul class="list-disc list-inside space-y-2">
+<li>Maintain strict confidentiality on M&amp;A discussions.</li>
+<li class="text-secondary font-medium transition-colors duration-1000">Prefers executive summaries with actionable bullet points.</li>
+</ul>
+</div>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant mb-2 uppercase tracking-wider">Active Goals</h3>
+<div class="flex flex-wrap gap-2">
+<span class="border border-primary rounded-full px-4 py-1.5 font-label-sm text-label-sm">Team Expansion</span>
+<span class="bg-primary text-on-primary border border-primary rounded-full px-4 py-1.5 font-label-sm text-label-sm transition-all duration-1000">Project Alpha Launch</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-margin-mobile md:bottom-margin-desktop right-margin-mobile md:right-margin-desktop z-50 toast-enter">
+<div class="bg-primary text-on-primary border-2 border-primary rounded-full px-6 py-4 shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed icon-fill">task_alt</span>
+<span class="font-label-bold text-label-bold">Profile successfully updated.</span>
+</div>
+</div>
+</body></html>

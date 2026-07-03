@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KRONE - Identity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#1c1b1b",
+                      "surface-container-highest": "#e2e3e1",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-background": "#1a1c1b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f4f4f2",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "surface-container-high": "#e8e8e6",
+                      "primary": "#000000",
+                      "surface-variant": "#e2e3e1",
+                      "secondary-fixed": "#dce1ff",
+                      "secondary-container": "#0356ff",
+                      "on-primary-fixed": "#1c1b1b",
+                      "tertiary-container": "#002113",
+                      "on-surface-variant": "#444748",
+                      "surface-bright": "#f9f9f7",
+                      "surface-tint": "#5f5e5e",
+                      "inverse-surface": "#2f3130",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#e4e7ff",
+                      "inverse-on-surface": "#f1f1ef",
+                      "on-tertiary-fixed": "#002113",
+                      "on-primary-container": "#858383",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dadad8",
+                      "on-surface": "#1a1c1b",
+                      "on-secondary-fixed-variant": "#0039b3",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#000000",
+                      "surface": "#f9f9f7",
+                      "outline": "#747878",
+                      "on-secondary-fixed": "#001551",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#c8c6c5",
+                      "on-tertiary-container": "#009668",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "secondary": "#0041c9",
+                      "tertiary-fixed": "#6ffbbe",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c4c7c7",
+                      "background": "#f9f9f7",
+                      "surface-container": "#eeeeec",
+                      "secondary-fixed-dim": "#b6c4ff",
+                      "primary-fixed": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "unit": "8px",
+                      "margin-desktop": "48px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-xl": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-bold": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .neo-card {
+            background-color: theme('colors.surface-container-lowest');
+            border: 2px solid theme('colors.primary');
+            border-radius: theme('borderRadius.xl');
+        }
+
+        .neo-pill {
+            border: 2px solid theme('colors.primary');
+            border-radius: theme('borderRadius.full');
+            background-color: theme('colors.surface-container-lowest');
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased flex flex-col min-h-screen relative pb-24 md:hidden">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-primary-container text-primary dark:text-primary-fixed w-full top-0 sticky border-b-2 border-primary dark:border-outline flex justify-between items-center px-margin-mobile py-4 z-40 transition-transform duration-100 active:scale-95 hover:bg-surface-container-low dark:hover:bg-surface-variant">
+<button aria-label="Menu" class="p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-headline-xl text-headline-xl tracking-tighter text-primary dark:text-primary-fixed">KRONE</h1>
+<button aria-label="Notifications" class="p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</header>
+<main class="flex-1 px-margin-mobile py-6 flex flex-col gap-unit">
+<!-- Profile Header Area -->
+<section class="neo-card p-6 flex flex-col items-center text-center gap-4 mb-4">
+<div class="w-32 h-32 rounded-full border-4 border-primary overflow-hidden relative">
+<img class="object-cover w-full h-full" data-alt="A striking black and white studio portrait of a professional looking individual against a pure white background. The lighting is high-contrast and dramatic, casting stark shadows that emphasize structural features. The overall aesthetic is minimalist, powerful, and clean, fitting a premium monochrome design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATcHZdV0GIrEFtbbquoGW3TChnJQudAyXxUCRW82bF2RaIqDj87GtOk0s3cx_gPzu8kntvtTBw1liR4jCWuBla4-Q7WZWA8gabq5gSwT0pXB1RGcVyPX6r5dhmSYShQF58wlVrOZqJw3Cp5v8Qpp0WhYgnovMDcgXgOvIoMcpaeIq-ZgviNoQh9yJ36RdTNHYBl_F8MTVBjFfP7_vtvsWIRqNOvrBIMQKeC2tDVcHfSH7rKUT3ivjm"/>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Alex Mercer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Product Architect</p>
+</div>
+<div class="flex gap-2 mt-2">
+<span class="neo-pill px-4 py-1 font-label-bold text-label-bold">Lvl 4</span>
+<span class="neo-pill px-4 py-1 font-label-bold text-label-bold bg-secondary text-on-secondary border-secondary">Active</span>
+</div>
+</section>
+<!-- Primary Focus -->
+<section class="neo-card p-6 flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">target</span>
+<h3 class="font-title-md text-title-md text-primary">Primary Focus</h3>
+</div>
+<div class="flex flex-col gap-unit">
+<div class="flex justify-between items-center border-b border-primary-fixed-dim pb-2">
+<span class="font-body-md text-body-md">Core Product Strategy</span>
+<span class="font-label-bold text-label-bold">85%</span>
+</div>
+<div class="flex justify-between items-center border-b border-primary-fixed-dim pb-2">
+<span class="font-body-md text-body-md">Team Orchestration</span>
+<span class="font-label-bold text-label-bold">10%</span>
+</div>
+<div class="flex justify-between items-center pb-2">
+<span class="font-body-md text-body-md">Deep Work / Research</span>
+<span class="font-label-bold text-label-bold">5%</span>
+</div>
+</div>
+</section>
+<!-- Core Skills -->
+<section class="neo-card p-6 flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<h3 class="font-title-md text-title-md text-primary">Core Skills</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="neo-pill px-4 py-2 font-body-md text-body-md">System Design</span>
+<span class="neo-pill px-4 py-2 font-body-md text-body-md">UX Architecture</span>
+<span class="neo-pill px-4 py-2 font-body-md text-body-md">Roadmapping</span>
+<span class="neo-pill px-4 py-2 font-body-md text-body-md">Technical Writing</span>
+<span class="neo-pill px-4 py-2 font-body-md text-body-md">Cross-functional</span>
+</div>
+</section>
+<!-- Recent Impact -->
+<section class="neo-card p-6 flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">flag</span>
+<h3 class="font-title-md text-title-md text-primary">Recent Impact</h3>
+</div>
+<div class="flex flex-col gap-6">
+<article class="flex flex-col gap-2 relative">
+<div class="absolute -left-[30px] top-2 w-3 h-3 bg-primary rounded-full hidden"></div>
+<h4 class="font-title-md text-title-md">V2 Platform Launch</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Spearheaded the redesign and successful deployment of the core platform, resulting in a 40% reduction in latency.</p>
+<span class="font-label-sm text-label-sm text-outline mt-1">Q3 2023</span>
+</article>
+<div class="w-full h-px bg-primary-fixed-dim"></div>
+<article class="flex flex-col gap-2 relative">
+<h4 class="font-title-md text-title-md">Unified Design System</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Established the foundational monochrome component library utilized across all internal enterprise tools.</p>
+<span class="font-label-sm text-label-sm text-outline mt-1">Q1 2023</span>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-lg border-t-2 border-primary dark:border-outline bg-surface-container-lowest dark:bg-primary-container px-4 py-3 flex justify-around items-center transition-all duration-200 active:translate-y-0.5">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-bold text-label-bold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-label-bold text-label-bold mt-1">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 border-2 border-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+<span class="font-label-bold text-label-bold mt-1">Identity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-bold text-label-bold mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

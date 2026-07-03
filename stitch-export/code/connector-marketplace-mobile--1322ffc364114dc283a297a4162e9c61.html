@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connector Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e3e1",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-container": "#0356ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "surface-dim": "#dadad8",
+                        "surface-bright": "#f9f9f7",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "background": "#f9f9f7",
+                        "on-tertiary-container": "#009668",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#e4e7ff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "tertiary-container": "#002113",
+                        "surface-variant": "#e2e3e1",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface": "#f9f9f7",
+                        "on-surface": "#1a1c1b",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1ef",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#858383",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f4f2",
+                        "secondary": "#0041c9",
+                        "error": "#ba1a1a",
+                        "on-background": "#1a1c1b",
+                        "outline-variant": "#c4c7c7",
+                        "on-surface-variant": "#444748",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-high": "#e8e8e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F7F7F5; }
+        .neo-border { border: 2px solid #111111; }
+        .neo-button { border: 2px solid #111111; transition: all 0.2s; }
+        .neo-button:active { transform: translateY(2px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24 md:pb-0 pt-16 md:pt-0">
+<!-- TopAppBar (Mobile Only - based on JSON) -->
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface dark:bg-surface border-b-2 border-primary dark:border-outline flat no shadows flex items-center justify-between px-margin-mobile h-16 w-full">
+<button class="text-primary dark:text-on-primary-fixed active:translate-y-0.5 transition-transform duration-100 p-2 -ml-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold tracking-tighter text-primary dark:text-on-primary-fixed">Krone</span>
+<button class="text-primary dark:text-on-primary-fixed active:translate-y-0.5 transition-transform duration-100 p-2 -mr-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Desktop Sidebar (Generated to replace BottomNav on Web) -->
+<aside class="hidden md:flex fixed top-0 left-0 h-screen w-64 bg-surface-container-lowest border-r-2 border-primary flex-col py-8 px-4 z-40">
+<div class="mb-12 px-4">
+<span class="font-headline-xl text-headline-xl font-extrabold tracking-tighter text-primary">Krone</span>
+</div>
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+                Chat
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full bg-secondary-container text-on-secondary-container border-2 border-primary font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined">fingerprint</span>
+                Identity
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<main class="md:ml-64 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold mb-2">Connect Services</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                Link your work history and sync your designs to build a comprehensive professional identity.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- GitHub Card -->
+<div class="bg-surface-container-lowest neo-border rounded-xl p-6 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center neo-border">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low rounded-full neo-border">
+<span class="font-label-sm text-label-sm">Development</span>
+</div>
+</div>
+<div>
+<h3 class="font-title-md text-title-md mb-1">GitHub</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sync your repositories and contribution graph.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-primary/20">
+<button class="w-full neo-button bg-primary text-on-primary rounded-full py-3 font-label-bold text-label-bold">
+                        Connect
+                    </button>
+</div>
+</div>
+<!-- LinkedIn Card -->
+<div class="bg-surface-container-lowest neo-border rounded-xl p-6 flex flex-col gap-6 relative overflow-hidden">
+<!-- Connected state background tint -->
+<div class="absolute inset-0 bg-secondary/5 pointer-events-none"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center neo-border">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<div class="px-3 py-1 bg-secondary text-on-secondary rounded-full neo-border">
+<span class="font-label-sm text-label-sm">Professional</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-title-md text-title-md mb-1">LinkedIn</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Link your work history and endorsements.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-primary/20 relative z-10">
+<button class="w-full neo-button bg-surface-container-lowest text-primary rounded-full py-3 font-label-bold text-label-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                        Connected
+                    </button>
+</div>
+</div>
+<!-- Figma Card -->
+<div class="bg-surface-container-lowest neo-border rounded-xl p-6 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center neo-border">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">draw</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low rounded-full neo-border">
+<span class="font-label-sm text-label-sm">Design</span>
+</div>
+</div>
+<div>
+<h3 class="font-title-md text-title-md mb-1">Figma</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sync your designs and prototypes.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-primary/20">
+<button class="w-full neo-button bg-primary text-on-primary rounded-full py-3 font-label-bold text-label-bold">
+                        Connect
+                    </button>
+</div>
+</div>
+<!-- X Card -->
+<div class="bg-surface-container-lowest neo-border rounded-xl p-6 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center neo-border">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">alternate_email</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low rounded-full neo-border">
+<span class="font-label-sm text-label-sm">Social</span>
+</div>
+</div>
+<div>
+<h3 class="font-title-md text-title-md mb-1">X</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Import your public thoughts and network.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-primary/20">
+<button class="w-full neo-button bg-primary text-on-primary rounded-full py-3 font-label-bold text-label-bold">
+                        Connect
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only - based on JSON) -->
+<nav class="md:hidden bg-surface-container-lowest dark:bg-surface-container-lowest text-primary dark:text-primary font-label-bold text-label-bold fixed bottom-0 w-full z-50 rounded-t-lg border-t-2 border-primary dark:border-primary flat no shadows flex justify-around items-center w-full h-20 px-2 pb-safe">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Chat (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">chat_bubble</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+<!-- Identity (Active - based on contextual intent of Marketplace/Connecting services to identity) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 border-2 border-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">fingerprint</span>
+<span class="font-label-sm text-label-sm">Identity</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+</body></html>

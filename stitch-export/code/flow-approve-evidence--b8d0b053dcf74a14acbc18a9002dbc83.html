@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krone - Approve Evidence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e3e1",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "inverse-primary": "#c8c6c5",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#0356ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed": "#001551",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "surface-dim": "#dadad8",
+                        "surface-bright": "#f9f9f7",
+                        "on-tertiary-container": "#009668",
+                        "background": "#f9f9f7",
+                        "on-secondary-container": "#e4e7ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#0039b3",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eeeeec",
+                        "inverse-surface": "#2f3130",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e2e3e1",
+                        "tertiary-container": "#002113",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1a1c1b",
+                        "surface": "#f9f9f7",
+                        "on-primary-container": "#858383",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1ef",
+                        "error": "#ba1a1a",
+                        "secondary": "#0041c9",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f4f2",
+                        "outline-variant": "#c4c7c7",
+                        "on-background": "#1a1c1b",
+                        "on-surface-variant": "#444748",
+                        "surface-container-high": "#e8e8e6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f9f9f7; color: #1a1c1b; }
+        .k-logo-mark {
+            width: 32px; height: 32px;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M40,20 C40,9 31,0 20,0 C9,0 0,9 0,20 L0,80 C0,91 9,100 20,100 C31,100 40,91 40,80 L40,65 C45,55 55,50 65,55 L80,60 C91,65 100,56 100,45 C100,34 91,25 80,25 L65,25 C54,25 45,34 45,45 L40,45 L40,20 Z" fill="currentColor"/></svg>');
+            background-repeat: no-repeat; background-position: center; background-size: contain;
+        }
+        
+        /* Animation for Toast */
+        @keyframes slideUpFade {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        /* Shimmer effect for success state */
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        .shimmer-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-bg::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(90deg, rgba(255,255,255, 0) 0, rgba(255,255,255, 0.2) 20%, rgba(255,255,255, 0.5) 60%, rgba(255,255,255, 0));
+            animation: shimmer 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased overflow-hidden flex h-screen w-full">
+<!-- Top Navigation (Mobile Only) -->
+<div class="md:hidden fixed top-0 w-full h-20 border-b-2 border-primary bg-surface flex justify-between items-center px-margin-mobile z-50">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-black tracking-tighter text-primary flex items-center gap-2">
+<div class="k-logo-mark text-primary"></div>
+</div>
+<div class="flex gap-4">
+<button class="p-2 border-2 border-primary rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+<!-- Side Navigation (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r-2 border-primary bg-background py-8 z-40 shrink-0">
+<div class="px-6 mb-12 flex items-center gap-3">
+<div class="k-logo-mark text-primary"></div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-black tracking-tighter text-primary">Krone</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">AI Chief of Staff</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-colors mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-colors mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-bold text-label-bold">Conversation</span>
+</a>
+<a class="bg-primary text-on-primary rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-all duration-200 mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="fingerprint" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+<span class="font-label-bold text-label-bold">Identity</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-colors mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-bold text-label-bold">Timeline</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 flex items-center gap-3 transition-colors mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-bold text-label-bold">Memory</span>
+</a>
+</div>
+<div class="mt-auto px-4 pt-4 border-t-2 border-primary mx-2">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+<button class="mt-4 w-full bg-primary text-on-primary font-label-bold text-label-bold py-3 rounded-full border-2 border-primary hover:bg-surface-container-highest hover:text-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Initiative
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 relative h-screen overflow-y-auto pt-24 md:pt-0 bg-background flex flex-col items-center p-margin-mobile md:p-margin-desktop">
+<!-- Header -->
+<header class="w-full max-w-3xl mb-8 flex items-center justify-between">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-primary">Evidence Center</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Review and approve automated impact logging.</p>
+</div>
+<button class="p-3 border-2 border-primary rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</header>
+<!-- Content Area -->
+<div class="w-full max-w-3xl flex flex-col gap-6">
+<!-- Confirmed Evidence Card -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-6 relative overflow-hidden transition-all duration-300 transform border-secondary ring-2 ring-secondary/20 bg-secondary/5 shimmer-bg">
+<!-- Success Overlay / Badge -->
+<div class="absolute top-4 right-4 bg-tertiary-fixed-dim text-on-tertiary-fixed px-3 py-1 rounded-full border-2 border-primary flex items-center gap-1 z-10 font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Confirmed
+                </div>
+<div class="flex items-start gap-4 opacity-90">
+<div class="w-12 h-12 rounded-full border-2 border-primary bg-surface flex items-center justify-center shrink-0">
+<img alt="GitHub Logo" class="w-6 h-6 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEDCKwnFl8yf-FRehBDPlddVxjdTG-3bKZwwfQ3SLqvgZfCugeo8OJrzNzQdh_DJeL4EjjDPVSdSpeXpaTwQNDsidZH3ipp34Lyt4WzIqYSqbGEHksN2BvPqaw7LT1_POaB_SfAAezbqDz7vG6-wq9Ullr2f5CDC182tKv0ctAw0ONZuKUBvkiM1gSN1BQ-zTKDlhgbNXgyXc9ZHVsEi_TxatNPqP3VG2XNv1Asn64eWn3gheRE2ml"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-bold text-label-bold text-primary">GitHub</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">• 2 mins ago</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-2">Architectural Refactor: Payment Gateway</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                            Commit <code>a1b2c3d</code> pushed to <code>main</code>. Significant reduction in latency observed in CI/CD pipeline post-deployment.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 border-2 border-primary rounded-full text-label-sm font-label-bold bg-surface-container-high text-primary">#Engineering</span>
+<span class="px-3 py-1 border-2 border-primary rounded-full text-label-sm font-label-bold bg-surface-container-high text-primary">#Optimization</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pending Evidence Card (for context) -->
+<div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-6 relative hover:-translate-y-1 transition-transform">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary bg-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-bold text-label-bold text-primary">Email</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">• 1 hour ago</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-2">Client Pitch: ACME Corp</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                            Successfully delivered Q3 pitch deck. Client responded positively. Suggested tagging as 'Business Development'.
+                        </p>
+<div class="flex gap-3 mt-4">
+<button class="flex-1 bg-primary text-on-primary font-label-bold text-label-bold py-2 rounded-full border-2 border-primary hover:bg-surface-container-highest hover:text-primary transition-colors">
+                                Approve
+                            </button>
+<button class="flex-1 bg-transparent text-primary font-label-bold text-label-bold py-2 rounded-full border-2 border-primary hover:bg-surface-container-high transition-colors">
+                                Edit
+                            </button>
+<button class="w-12 bg-transparent text-primary font-label-bold text-label-bold py-2 rounded-full border-2 border-primary hover:bg-surface-container-high transition-colors flex justify-center items-center">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-24 md:bottom-12 left-1/2 transform -translate-x-1/2 bg-primary text-on-primary px-6 py-4 rounded-full border-2 border-outline-variant flex items-center gap-3 shadow-none toast-enter z-50 whitespace-nowrap">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-bold text-label-bold">Impact added to your Professional Arc</span>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full h-16 border-t-2 border-primary bg-surface flex justify-around items-center px-2 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary p-2 bg-surface-container-high rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="fingerprint" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</a>
+</nav>
+<!-- Script to auto-hide toast after a few seconds -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const toast = document.querySelector('.toast-enter');
+                if(toast) {
+                    toast.style.animation = 'slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards';
+                    setTimeout(() => toast.remove(), 500);
+                }
+            }, 4000);
+        });
+    </script>
+</body></html>
