@@ -1,0 +1,24 @@
+
+> temp-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.20.75.41:3000
+✓ Ready in 365ms
+
+ GET /auth/signin 200 in 3.4s (next.js: 2.9s, proxy.ts: 161ms, application-code: 298ms)
+ GET /auth/signup 200 in 414ms (next.js: 354ms, proxy.ts: 4ms, application-code: 56ms)
+ GET / 200 in 435ms (next.js: 368ms, proxy.ts: 4ms, application-code: 63ms)
+ GET /auth/signin 200 in 53ms (next.js: 3ms, proxy.ts: 5ms, application-code: 45ms)
+0003.sst
+    2: No such file or directory (os error 2)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+ite operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Compaction failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
